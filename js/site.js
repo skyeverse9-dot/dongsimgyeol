@@ -194,11 +194,10 @@ function renderCharacters(parent,keepOpen=false){
  const head=el('header','character-head'),name=el('h2','character-name',c.name);if(c.hanja)name.append(el('span','character-hanja',c.hanja));head.append(name);const tags=el('div','character-tags');
  for(const tag of c.tags.split(/[·,\n]+/).map(v=>v.trim()).filter(Boolean))tags.append(el('span','character-tag',tag));head.append(tags);detail.append(head);
  if(c.quote)detail.append(el('blockquote','character-quote',c.quote));
- if(c.cards?.length){const cards=el('div','character-story-cards');for(const [title,body] of c.cards){const card=el('article','character-story-card');card.append(el('h3','character-story-title',title),el('p','character-story-body',body));cards.append(card)}detail.append(cards)}
  if(c.intro)detail.append(el('p','character-intro',c.intro));
  const facts=el('dl','character-facts');
  for(const [label,value] of c.facts){
-  const typ=label==='성격'?c.typology:'',subRows=label==='성격'?c.personality:label==='신격'?c.divinity:label==='취향'?c.preferences:null,personality=(subRows||[]).filter(x=>x[1]||cfg.editable);
+  const typ=label==='성격'?c.typology:'',subRows=label==='명칭'?c.names:label==='성격'?c.personality:label==='신격'?c.divinity:label==='취향'?c.preferences:null,personality=(subRows||[]).filter(x=>x[1]||cfg.editable);
   if(!value&&!typ&&!personality.length&&!cfg.editable)continue;
   const row=el('div','character-fact'),dd=el('dd','',value||(!typ&&!personality.length&&cfg.editable?'—':''));
   if(typ)dd.append(el('span','typology',typ));
@@ -206,6 +205,16 @@ function renderCharacters(parent,keepOpen=false){
   row.append(el('dt','',label),dd);facts.append(row)
  }
  detail.append(facts);
+ if(c.cards?.length){
+  const cards=el('div','character-story-cards');
+  const symbols=selectedCharacter==='taegyeom'?['♛','⚔','♧','♡']:['✧','◇','❖','✦'];
+  for(const [i,[title,body]] of c.cards.entries()){
+   const card=el('article','character-story-card'),h=el('h3','character-story-title');
+   h.append(el('span','character-story-symbol',symbols[i]||'✧'),el('span','',title));
+   card.append(h,el('p','character-story-body',body));cards.append(card);
+  }
+  detail.append(cards);
+ }
 
  const dis=el('div','character-disclosures');
  const shared=el('div','character-shared');shared.id='character-shared-'+selectedCharacter;

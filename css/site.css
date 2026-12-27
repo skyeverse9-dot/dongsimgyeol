@@ -1556,3 +1556,13 @@ input,textarea,select,button{min-width:0}
 .character-story-body{font-size:13px;line-height:1.7;margin:0;overflow-wrap:break-word}
 .character-quote{white-space:pre-line;line-height:1.4}
 @media(max-width:560px){.character-story-cards{gap:8px}.character-story-card{padding:12px 11px}.character-story-title{font-size:13px;margin-bottom:7px}.character-story-body{font-size:12px;line-height:1.55}}
+
+/* Final profile refinements */
+.character-tag{color:var(--heading);border-color:var(--line);background:transparent}
+.character-quote{line-height:1.5}
+.character-story-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 28px}
+.character-story-card{border-radius:0;background:color-mix(in srgb,var(--paper) 92%,var(--heading) 8%);border:1px solid var(--line);padding:18px 20px}
+.character-story-title{display:flex;align-items:center;gap:9px;color:var(--gold);font-size:16px;line-height:1.45;margin:0 0 9px}
+.character-story-symbol{font-size:19px;line-height:1;flex:none;color:var(--gold)}
+.character-story-body{color:var(--heading);font-size:14px;line-height:1.75;margin:0}
+@media(max-width:640px){.character-story-cards{grid-template-columns:minmax(0,1fr);gap:10px}.character-story-card{padding:15px 16px}.character-story-title{font-size:15px}.character-story-body{font-size:13px}}
