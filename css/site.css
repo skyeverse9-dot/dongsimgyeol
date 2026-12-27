@@ -1549,48 +1549,10 @@ input,textarea,select,button{min-width:0}
  #home #cover .cover-cta { bottom:32px !important; }
 }
 
-/* Mobile character biography: full-width section labels and readable copy. */
-@media (max-width:600px){
-  .character-facts{display:block}
-  .character-fact{
-    display:grid;
-    grid-template-columns:minmax(0,1fr);
-    gap:5px;
-    padding:17px 0 19px;
-  }
-  .character-fact dt{
-    grid-column:1;
-    text-align:left;
-    font-size:14px;
-    line-height:1.55;
-    margin:0;
-  }
-  .character-fact dd{
-    grid-column:1;
-    min-width:0;
-    font-size:14px;
-    line-height:1.8;
-    margin:0;
-    overflow-wrap:break-word;
-    word-break:keep-all;
-  }
-  .character-trait{
-    display:grid;
-    grid-template-columns:3.25em minmax(0,1fr);
-    column-gap:10px;
-    align-items:start;
-  }
-  .character-trait strong{white-space:nowrap}
-}
-
-/* 2026-12: palace quarters notes, palace-life columns, mobile stat prompts. */
-.palace-guide .palace-note p{margin:0 0 5px;line-height:1.65}
-.palace-guide .palace-note p:last-child{margin-bottom:0}
-#world-sec-life .world-rows{grid-template-columns:fit-content(24%) minmax(0,1fr)}
-#world-sec-life .world-row{grid-template-columns:minmax(0,5em) minmax(0,1fr);column-gap:8px}
-@supports(grid-template-columns:subgrid){#world-sec-life .world-row{grid-template-columns:subgrid}}
-@media(max-width:600px){
- .growth-stat-header{display:block;margin-bottom:17px}
- .growth-stat-header .growth-heading{display:block;margin:0 0 5px}
- .growth-stat-header .growth-question{display:block;margin:0;font-size:14px}
-}
+/* Character profile narrative cards */
+.character-story-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+.character-story-card{min-width:0;padding:17px 18px;border:1px solid var(--line,rgba(128,128,128,.25));border-radius:12px;background:var(--surface,rgba(128,128,128,.055))}
+.character-story-title{font-size:15px;font-weight:700;line-height:1.35;margin:0 0 8px}
+.character-story-body{font-size:13px;line-height:1.7;margin:0;overflow-wrap:break-word}
+.character-quote{white-space:pre-line;line-height:1.4}
+@media(max-width:560px){.character-story-cards{gap:8px}.character-story-card{padding:12px 11px}.character-story-title{font-size:13px;margin-bottom:7px}.character-story-body{font-size:12px;line-height:1.55}}
