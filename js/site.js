@@ -14,6 +14,19 @@ const groups=[
 {title:'플레이 가이드',items:[['growth','성장과 스탯','chart'],['endings','엔딩 도감','end'],['palace','공간과 행사','map'],['album','사진첩','images'],['commands','단축어','command'],['faq','FAQ','help']]}];
 const all=groups.flatMap(g=>g.items);
 let idx=0,replaceImages=false,touchStart=null;
+function profileCardIcon(name){
+ const paths={
+ crown:'<path d="m2 7 4.5 4L12 4l5.5 7L22 7l-2 12H4L2 7Z"/><path d="M4 22h16"/>',
+ swords:'<path d="m14.5 17.5 3-3L6 3 3 6l11.5 11.5Z"/><path d="m13 19 6 3 3-3-3-6"/><path d="m3 21 7-7"/><path d="m17 3 4 4-8 8"/>',
+ ghost:'<path d="M4 20V11a8 8 0 0 1 16 0v9l-4-2-4 2-4-2-4 2Z"/><path d="M9 11h.01M15 11h.01"/>',
+ heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
+ 'hand-heart':'<path d="M12 10c-2.5-3.8-7-1.8-6 1.5 1 2.4 6 5.6 6 5.6s5-3.2 6-5.6c1-3.3-3.5-5.3-6-1.5Z"/><path d="M2 18c3-1.5 5.5-.5 8 1h4c2.5-1.5 5-2.5 8-1.5"/><path d="M2 22h20"/>',
+ eye:'<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><path d="M12 8c-2 2-2 6 0 8 2-2 2-6 0-8Z"/>',
+ coffee:'<path d="M4 8h14v6a7 7 0 0 1-14 0V8Z"/><path d="M18 9h2a3 3 0 0 1 0 6h-2"/><path d="M3 21h17"/><path d="M9 3v3M14 3v3"/>',
+ scroll:'<path d="M6 3h12v15H7a3 3 0 0 0-3 3V6a3 3 0 0 1 3-3Z"/><path d="M7 18h12v3H7a2 2 0 0 1 0-3Z"/><path d="M9 8h6M9 12h6"/>'
+ };
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.heart)+'</svg>';
+}
 function icon(n,cls=''){return '<svg class="icon '+cls+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
 function safeLink(s){s=String(s||'').trim();if(!s)return '';if(/^(https?:\/\/)/i.test(s))return s;if(!/^[a-z][a-z0-9+.-]*:/i.test(s)&&!s.startsWith('//')&&!s.startsWith('\\'))return s;return ''}
 function linkFor(k){return k==='prologue' ? (safeLink(cfg.links[k])||'궁정만화_뷰어.html') : ({growth:'stat',royal:'npc'}[k]||k)+'.html#'+k}
@@ -129,10 +142,10 @@ function renderPalace(parent){
  const choices=el('div','palace-places');choices.setAttribute('role','tablist');choices.setAttribute('aria-label','궁궐 선택');spaces.append(choices);
  const placeDetail=el('div','palace-place-detail');placeDetail.id='palace-place-detail';placeDetail.setAttribute('role','tabpanel');
  function updatePlace(){const p=palaceData.places[palacePlace];placeDetail.replaceChildren();placeDetail.setAttribute('aria-labelledby','palace-place-'+palacePlace);art(placeDetail,'palace-'+p.key,p.name);const copy=el('div','palace-place-copy'),title=el('h3','',p.name);title.append(el('span','',p.hanja));copy.append(title);appendP(copy,p.role,'palace-role');appendP(copy,p.intro,'palace-description');placeDetail.append(copy);[...choices.children].forEach((b,i)=>{b.setAttribute('aria-selected',String(i===palacePlace));b.tabIndex=i===palacePlace?0:-1})}
- palaceData.places.forEach((p,i)=>{const b=el('button','palace-place');b.type='button';b.id='palace-place-'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','palace-place-detail');b.append(el('span','hanja',p.hanja),el('strong','',p.name),el('small','',p.role));b.onclick=()=>{palacePlace=i;updatePlace()};b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();palacePlace=e.key==='Home'?0:e.key==='End'?palaceData.places.length-1:(i+(e.key==='ArrowLeft'?-1:1)+palaceData.places.length)%palaceData.places.length;updatePlace();choices.children[palacePlace].focus()}};choices.append(b)});spaces.append(placeDetail);updatePlace();
+ palaceData.places.forEach((p,i)=>{const b=el('button','palace-place');b.type='button';b.id='palace-place-'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','palace-place-detail');b.append(el('span','hanja',p.hanja),el('strong','',p.name));b.onclick=()=>{palacePlace=i;updatePlace()};b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();palacePlace=e.key==='Home'?0:e.key==='End'?palaceData.places.length-1:(i+(e.key==='ArrowLeft'?-1:1)+palaceData.places.length)%palaceData.places.length;updatePlace();choices.children[palacePlace].focus()}};choices.append(b)});spaces.append(placeDetail);updatePlace();
  const quarters=section(palaceData.quartersTitle);const switcher=el('div','palace-switch');switcher.setAttribute('role','tablist');switcher.setAttribute('aria-label','즉위 시점 선택');quarters.append(switcher);const quarterGrid=el('div','palace-quarters');quarterGrid.id='palace-quarter-grid';quarterGrid.setAttribute('role','tabpanel');
  function updateQuarters(){const rows=palaceData[palaceReign];quarterGrid.replaceChildren();quarterGrid.style.setProperty('--quarter-count',rows.length);quarterGrid.setAttribute('aria-labelledby','palace-period-'+palaceReign);for(const [place,person] of rows){const card=el('div','palace-quarter');card.append(el('strong','',place),el('span','',person));quarterGrid.append(card)}[...switcher.children].forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.reign===palaceReign));b.tabIndex=b.dataset.reign===palaceReign?0:-1})}
- for(const [key,label] of [['before',palaceData.beforeLabel],['after',palaceData.afterLabel]]){const b=el('button','',label);b.type='button';b.id='palace-period-'+key;b.dataset.reign=key;b.setAttribute('role','tab');b.setAttribute('aria-controls','palace-quarter-grid');b.onclick=()=>{palaceReign=key;updateQuarters()};b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();palaceReign=e.key==='Home'?'before':e.key==='End'?'after':key==='before'?'after':'before';updateQuarters();document.getElementById('palace-period-'+palaceReign)?.focus()}};switcher.append(b)}quarters.append(quarterGrid);updateQuarters();appendP(quarters,palaceData.quartersNote,'palace-note');
+ for(const [key,label] of [['before',palaceData.beforeLabel],['after',palaceData.afterLabel]]){const b=el('button','',label);b.type='button';b.id='palace-period-'+key;b.dataset.reign=key;b.setAttribute('role','tab');b.setAttribute('aria-controls','palace-quarter-grid');b.onclick=()=>{palaceReign=key;updateQuarters()};b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();palaceReign=e.key==='Home'?'before':e.key==='End'?'after':key==='before'?'after':'before';updateQuarters();document.getElementById('palace-period-'+palaceReign)?.focus()}};switcher.append(b)}quarters.append(quarterGrid);updateQuarters();const quartersNote=el('div','palace-note');for(const line of String(palaceData.quartersNote||'').split('\n').filter(Boolean))appendP(quartersNote,line);quarters.append(quartersNote);
  const events=section(palaceData.royalTitle);calendar(events,palaceData.royalEvents);const extra=el('div','palace-extra-grid');for(const [title,desc] of [[palaceData.lunarTitle,palaceData.lunarEvents],[palaceData.irregularTitle,palaceData.irregularEvents]]){const item=el('div','palace-extra');item.append(el('h4','',title));appendP(item,desc);extra.append(item)}events.append(extra);appendP(events,palaceData.dateNote,'palace-note');
 }
 
@@ -195,27 +208,33 @@ function renderCharacters(parent,keepOpen=false){
  for(const tag of c.tags.split(/[·,\n]+/).map(v=>v.trim()).filter(Boolean))tags.append(el('span','character-tag',tag));head.append(tags);detail.append(head);
  if(c.quote)detail.append(el('blockquote','character-quote',c.quote));
  if(c.intro)detail.append(el('p','character-intro',c.intro));
- const facts=el('dl','character-facts');
- for(const [label,value] of c.facts){
-  const typ=label==='성격'?c.typology:'',subRows=label==='명칭'?c.names:label==='성격'?c.personality:label==='신격'?c.divinity:label==='취향'?c.preferences:null,personality=(subRows||[]).filter(x=>x[1]||cfg.editable);
-  if(!value&&!typ&&!personality.length&&!cfg.editable)continue;
-  const row=el('div','character-fact'),dd=el('dd','',value||(!typ&&!personality.length&&cfg.editable?'—':''));
-  if(typ)dd.append(el('span','typology',typ));
-  if(personality.length){const traits=el('div','character-personality');for(const [title,desc] of personality){const item=el('div','character-trait');item.append(el('strong','',title),el('span','',desc||'—'));traits.append(item)}dd.append(traits)}
-  row.append(el('dt','',label),dd);facts.append(row)
- }
- detail.append(facts);
- if(c.cards?.length){
-  const cards=el('div','character-story-cards');
-  const symbols=selectedCharacter==='taegyeom'?['♛','⚔','♧','♡']:['✧','◇','❖','✦'];
-  for(const [i,[title,body]] of c.cards.entries()){
-   const card=el('article','character-story-card'),h=el('h3','character-story-title');
-   h.append(el('span','character-story-symbol',symbols[i]||'✧'),el('span','',title));
-   card.append(h,el('p','character-story-body',body));cards.append(card);
+  const facts=el('dl','character-facts');
+  for(const [label,value] of c.facts){
+   const subRows=label==='명칭'?c.names:label==='성격'?[['타입',c.typology],...(c.personality||[])]:label==='신격'?c.divinity:label==='취향'?c.preferences:null;
+   const rows=(subRows||[]).filter(x=>x[1]||cfg.editable);
+   if(!value&&!rows.length&&!cfg.editable)continue;
+   const row=el('div','character-fact'),dd=el('dd','',value||(!rows.length&&cfg.editable?'—':''));
+   if(rows.length){
+    const traits=el('div','character-personality');
+    for(const [title,desc] of rows){
+     const item=el('div','character-trait');
+     item.append(el('strong','',title),el('span','',desc||'—'));traits.append(item);
+    }
+    dd.append(traits);
+   }
+   row.append(el('dt','',label),dd);facts.append(row);
   }
-  detail.append(cards);
- }
-
+  detail.append(facts);
+  if(c.cards?.length){
+   const cards=el('div','character-story-cards');
+   const symbols=selectedCharacter==='taegyeom'?['crown','swords','ghost','heart']:['hand-heart','eye','coffee','scroll'];
+   for(const [i,[title,body]] of c.cards.entries()){
+    const card=el('article','character-story-card'),heading=el('h3','character-story-title');
+    const symbol=el('span','character-story-symbol');symbol.innerHTML=profileCardIcon(symbols[i]);
+    heading.append(symbol,el('span','',title));card.append(heading,el('p','character-story-body',body));cards.append(card);
+   }
+   detail.append(cards);
+  }
  const dis=el('div','character-disclosures');
  const shared=el('div','character-shared');shared.id='character-shared-'+selectedCharacter;
  const button=el('button','character-access');button.type='button';button.id='character-access-spoiler';button.setAttribute('aria-controls',shared.id);
@@ -270,7 +289,9 @@ function openCharacterEditor(){
   add.onclick=()=>file.click();del.onclick=()=>{delete obj[key];show();refresh()};file.onchange=async()=>{if(!file.files.length)return;try{obj[key]=await readImage(file.files[0]);show();refresh();$('character-edit-status').textContent='이미지가 반영되었습니다.'}catch{$('character-edit-status').textContent='이미지를 열 수 없습니다.'}file.value=''};row.append(preview,name,buttons);parent.append(row);show()
  }
  const a=section('대표 초상과 소개',true);imageField(a,'대표 초상',c,'portrait');field(a,'이름',c,'name');field(a,'이름 한자',c,'hanja');field(a,'신분 키워드 (·로 구분)',c,'tags');field(a,'대표 대사',c,'quote',true);field(a,'소개문',c,'intro',true);
- const f=section('기본 프로필');for(const row of c.facts){if(row[0]==='신격'&&c.divinity){for(const trait of c.divinity)field(f,trait[0],trait,1,true)}else if(row[0]==='취향'&&c.preferences){for(const trait of c.preferences)field(f,'취향 · '+trait[0],trait,1,true)}else if(row[0]==='성격'&&c.personality){field(f,'성격 유형 (표시명 없음)',c,'typology');for(const trait of c.personality)field(f,trait[0],trait,1,true)}else{field(f,row[0],row,1,true);if(row[0]==='성격')field(f,'성격 유형 (표시명 없음)',c,'typology')}}
+ const f=section('기본 프로필');for(const row of c.facts){if(row[0]==='명칭'&&c.names){for(const trait of c.names)field(f,'명칭 · '+trait[0],trait,1,true)}else if(row[0]==='신격'&&c.divinity){for(const trait of c.divinity)field(f,trait[0],trait,1,true)}else if(row[0]==='취향'&&c.preferences){for(const trait of c.preferences)field(f,'취향 · '+trait[0],trait,1,true)}else if(row[0]==='성격'&&c.personality){field(f,'성격 · 타입',c,'typology');for(const trait of c.personality)field(f,trait[0],trait,1,true)}else{field(f,row[0],row,1,true);if(row[0]==='성격')field(f,'성격 · 타입',c,'typology')}}
+ const cardEditor=section('인물 이야기 카드');
+ for(const card of c.cards||[]){field(cardEditor,'카드 제목',card,0);field(cardEditor,'카드 본문',card,1,true)}
  const sp=section(c.spoilerTitle);sp.ontoggle=()=>{if(sp.open){const b=$('character-access-spoiler');if(b&&b.getAttribute('aria-expanded')!=='true')b.click()}};field(sp,'버튼 제목',c,'spoilerTitle');field(sp,'가이드 문구',c,'guide',true);for(const stage of c.stages){field(sp,'이미지 캡션',stage,'title');imageField(sp,stage.title+' 초상',stage,'image')}
  field(sp,'공통 설명 (선택)',c,'spoiler',true);for(const stage of c.records){field(sp,'한자 표식',stage,'symbol');field(sp,'단계명',stage,'title');field(sp,selectedCharacter==='taegyeom'?'단계별 특징':'단계별 서사 설명',stage,'text',true);if(selectedCharacter==='taegyeom')field(sp,'예정된 사건 (한 줄에 한 사건)',stage,'events',true)}
  $('character-edit-status').textContent='';showEditorPanel(panel);
