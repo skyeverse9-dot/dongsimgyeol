@@ -2,6 +2,8 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
+// On split pages, return to the actual homepage so its animated cover initializes.
+if(document.body.dataset.page!=='home')$('home-link').setAttribute('href','index.html#home');
 
 const cfg=JSON.parse($('guide-data').textContent);
 const fonts={gowun:'"Gowun Batang","Noto Serif TC","AppleMyungjo","Noto Serif CJK KR","Batang",serif',nanum:'"Nanum Myeongjo","Noto Serif TC","AppleMyungjo","Noto Serif CJK KR","Batang",serif',song:'"Song Myung","Noto Serif TC","AppleMyungjo","Noto Serif CJK KR","Batang",serif',hahmlet:'"Hahmlet","Noto Serif TC","AppleMyungjo","Noto Serif CJK KR","Batang",serif',original:'"Noto Serif CJK KR","Noto Serif KR","AppleMyungjo","Batang",serif'};
@@ -279,6 +281,7 @@ function renderPersona(parent){
  const toIndex=key=>options.findIndex(o=>o.index===key);
  const nav=el('nav','persona-nav');nav.setAttribute('aria-label','페르소나 선택');
  const pnav=el('div','persona-preset-nav');const markers=[];
+ const counter=el('span','persona-counter','1 / '+options.length);counter.setAttribute('aria-live','polite');counter.setAttribute('aria-atomic','true');
  let currentSlide=null,detail=null;
  function makeSlide(data){
   const slide=el('div','persona-slide');if(data.image?.src){const im=el('img');im.src=data.image.src;im.alt=data.title+' 일러스트';im.draggable=false;slide.append(im)}
@@ -304,6 +307,7 @@ function renderPersona(parent){
    if(outMotion)outMotion.finished.then(()=>old.remove()).catch(()=>{});else old.remove();
   }else{art.replaceChildren(incoming)}
   markers.forEach(({button,index})=>button.setAttribute('aria-current',String(index===selectedPersona)));
+  counter.textContent=(toIndex(selectedPersona)+1)+' / '+options.length;
   const nextDetail=makeDetail(data,selectedPersona==='free');if(detail)detail.replaceWith(nextDetail);else guide.append(nextDetail);detail=nextDetail;
   if(dir)motion(detail,[{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'ease-out'});
  }
@@ -319,7 +323,10 @@ function renderPersona(parent){
   button.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const n=options.length,dir=e.key==='ArrowRight'?1:-1,k=e.key==='Home'?0:e.key==='End'?n-1:(toIndex(index)+dir+n)%n;const next=options[k];select(next.index,'persona-marker-'+next.index,e.key==='Home'||e.key==='End'?0:dir)}};
   markers.push({button,index});pnav.append(button);
  }
- nav.append(pnav);frame.append(nav);
+ const prev=el('button','persona-prev persona-side-arrow','〈'),next=el('button','persona-next persona-side-arrow','〉');
+ prev.type=next.type='button';prev.setAttribute('aria-label','이전 프로필');next.setAttribute('aria-label','다음 프로필');
+ prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+ pnav.replaceChildren(counter);nav.append(prev,next,pnav);frame.append(nav);
  let swipe=null;
  art.addEventListener('touchstart',e=>{swipe={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY}},{passive:true});
  art.addEventListener('touchend',e=>{if(!swipe)return;const x=e.changedTouches[0].clientX-swipe.x,y=e.changedTouches[0].clientY-swipe.y;swipe=null;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.4)step(x<0?1:-1)},{passive:true});
@@ -457,14 +464,14 @@ function renderEndings(parent){
  for(const offset of [-3,-2,-1,0,1,2,3]){
   const i=(endingIndex+offset+n)%n,c=cards[i],center=offset===0,revealed=endingRevealed.has(c.key);
   const b=el('button','ending-card'+(revealed?' revealed':''));b.type='button';b.id='ending-card'+offset;b.dataset.offset=offset;if(Math.abs(offset)===3){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}b.style.setProperty('--grade-color',endingGrades[c.grade]||endingGrades.N);
-  b.setAttribute('aria-label',center?(revealed?'이미지 숨기기: ':'이미지 보기: ')+c.name:'엔딩 이동: '+c.name);
+  b.setAttribute('aria-label',center?(revealed?'공개된 엔딩 이미지: ':'이미지 보기: ')+c.name:'엔딩 이동: '+c.name);
   if(center)b.setAttribute('aria-pressed',String(revealed));
   const front=el('div','ending-face ending-front'),back=el('div','ending-face ending-back');front.hidden=!center;back.hidden=center;front.setAttribute('aria-hidden',String(!center));back.setAttribute('aria-hidden','true');
   if(c.image?.src){const im=el('img');im.src=c.image.src;im.draggable=false;im.alt=center&&revealed?c.name+' 엔딩 이미지':'';front.append(im)}else{const ph=el('div','ending-image-placeholder');ph.innerHTML=icon('images');front.append(ph)}
-  const over=el('div','ending-card-overlay');over.innerHTML=icon(revealed?'close':'images');over.append(el('span','',revealed?'이미지 숨기기':'이미지 보기'));front.append(over);
+  if(!revealed){const over=el('div','ending-card-overlay');over.innerHTML=icon('images');over.append(el('span','','이미지 보기'));front.append(over)}
   const backFrame=el('div','frame');backFrame.setAttribute('aria-hidden','true');for(const position of ['tl','tr','bl','br'])backFrame.append(el('span','corner '+position));back.append(backFrame);
   b.append(front,back);b._endingFront=front;b._endingBack=back;
-  b.onclick=()=>{if(Date.now()<endingSuppressUntil||animating)return;if(!center){if(Math.abs(offset)===1)animateStep(offset);else select(i);return}if(endingRevealed.has(c.key))endingRevealed.delete(c.key);else endingRevealed.add(c.key);renderEndings(parent);document.getElementById('ending-card0')?.focus({preventScroll:true})};
+  b.onclick=()=>{if(Date.now()<endingSuppressUntil||animating)return;if(!center){if(Math.abs(offset)===1)animateStep(offset);else select(i);return}if(endingRevealed.has(c.key))return;endingRevealed.add(c.key);renderEndings(parent);document.getElementById('ending-card0')?.focus({preventScroll:true})};
   b.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();animateStep(e.key==='ArrowRight'?1:-1,'ending-card0')}};
   flow.append(b);
  }

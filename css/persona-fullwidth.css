@@ -1,0 +1,247 @@
+/* 동심결 — 유저 프로필 풀위드 B 시안: 원본 이미지/콘텐츠 변경 없음 */
+body[data-page="persona"] .persona-guide .persona-frame {
+  width: calc(100% + 2 * (var(--gutter) - 8px));
+  max-width: none;
+  margin: 0 0 clamp(24px,4vw,38px) calc(8px - var(--gutter));
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+body[data-page="persona"] .persona-guide .persona-art {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  aspect-ratio: 1216 / 832;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 90%, transparent 100%);
+}
+body[data-page="persona"] .persona-guide .persona-slide {
+  background: transparent;
+}
+body[data-page="persona"] .persona-guide .persona-art .persona-slide img {
+  width: 100%; height: 100%; object-fit: contain;
+}
+/* Buttons stay above the art and outside the fade mask. */
+body[data-page="persona"] .persona-guide .persona-nav {inset: 0;}
+body[data-page="persona"] .persona-guide .persona-preset-nav {
+  bottom: 12px;
+  gap: 5px;
+  padding: 0 5px;
+  border: 0;
+  background: transparent;
+}
+body[data-page="persona"] .persona-guide .persona-marker {
+  width: 29px; height: 30px;
+}
+body[data-page="persona"] .persona-guide .persona-marker::before {
+  width: 8px; height: 8px;
+  border: 1.5px solid #fff3d8;
+  background: transparent;
+  box-shadow: none;
+  transform: rotate(45deg);
+}
+body[data-page="persona"] .persona-guide .persona-marker[aria-current="true"]::before {
+  width: 8px; height: 8px;
+  background: #fff3d8;
+  border-color: #fff3d8;
+  box-shadow: none;
+  transform: rotate(45deg);
+}
+body[data-page="persona"] .persona-guide .persona-marker:hover::before {
+  background: rgba(255,243,216,.55);
+}
+@media (max-width: 600px) {
+  body[data-page="persona"] .persona-guide .persona-frame {
+    width: calc(100% + 2 * (var(--gutter) - 8px));
+    margin-left: calc(8px - var(--gutter));
+    padding: 0;
+  }
+  body[data-page="persona"] .persona-guide .persona-preset-nav {bottom: 6px;gap: 4px;}
+  body[data-page="persona"] .persona-guide .persona-marker {width: 27px;height: 28px;}
+}
+
+/* 2026-12-27: lift pagination and use plain ◇ / ◆ (no double ring). */
+body[data-page="persona"] .persona-guide .persona-preset-nav {
+  bottom: 24px;
+  gap: 8px;
+}
+body[data-page="persona"] .persona-guide .persona-marker::before,
+body[data-page="persona"] .persona-guide .persona-marker[aria-current="true"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #fff3d8;
+  border-radius: 0;
+  transform: rotate(45deg) scale(1);
+  box-shadow: none !important;
+  transition: background-color .2s, border-color .2s;
+}
+body[data-page="persona"] .persona-guide .persona-marker:not([aria-current="true"])::before {
+  background: transparent;
+}
+body[data-page="persona"] .persona-guide .persona-marker[aria-current="true"]::before,
+body[data-page="persona"] .persona-guide .persona-marker[aria-current="true"]:hover::before {
+  background: #fff3d8;
+  border-color: #fff3d8;
+  box-shadow: none !important;
+}
+@media (max-width: 600px) {
+  body[data-page="persona"] .persona-guide .persona-preset-nav { bottom: 17px; gap: 7px; }
+}
+
+/* Final fix: remove the original site's second outline and heavy shadow. */
+body[data-page="persona"] .persona-guide .persona-marker::before,
+body[data-page="persona"] .persona-guide .persona-marker[aria-current="true"]::before {
+  content: "";
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  transform: rotate(45deg);
+  outline: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+body[data-page="persona"] .persona-guide .persona-marker:not([aria-current="true"])::before {
+  border: 1px solid #fff3d8;
+  background: transparent;
+}
+body[data-page="persona"] .persona-guide .persona-marker[aria-current="true"]::before,
+body[data-page="persona"] .persona-guide .persona-marker[aria-current="true"]:hover::before {
+  border: 0 !important;
+  background: #fff3d8;
+}
+
+/* Fixed settings panel: align to the width of the tables below. */
+body[data-page="persona"] .persona-detail .persona-fixed {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 42em;
+  margin: 28px auto 30px;
+}
+/* Light theme: use the site's warm editorial palette, not near-black ink. */
+:root[data-theme="light"] body[data-page="persona"] .persona-fixed .persona-fixed-identity {
+  color: var(--heading);
+}
+:root[data-theme="light"] body[data-page="persona"] .persona-fixed .persona-fixed-details,
+:root[data-theme="light"] body[data-page="persona"] .persona-fixed .persona-fixed-note {
+  color: var(--muted);
+}
+
+/* Light mode: dark-brown diamonds remain visible on the ivory background. */
+:root[data-theme="light"] body[data-page="persona"] .persona-guide .persona-marker:not([aria-current="true"])::before {
+  border: 1px solid #68503d !important;
+  background: transparent !important;
+}
+:root[data-theme="light"] body[data-page="persona"] .persona-guide .persona-marker[aria-current="true"]::before,
+:root[data-theme="light"] body[data-page="persona"] .persona-guide .persona-marker[aria-current="true"]:hover::before {
+  border: 0 !important;
+  background: #68503d !important;
+}
+:root[data-theme="light"] body[data-page="persona"] .persona-guide .persona-marker:not([aria-current="true"]):hover::before {
+  border-color: #68503d !important;
+  background: rgba(104, 80, 61, .18) !important;
+}
+
+/* 2026-12-27: side arrows and translucent slide counter */
+body[data-page="persona"] .persona-guide .persona-nav {
+  inset: 0;
+  z-index: 4;
+}
+body[data-page="persona"] .persona-guide .persona-side-arrow,
+body[data-page="persona"] .persona-guide .persona-side-arrow:hover {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(38px, 5vw, 54px);
+  height: clamp(54px, 7vw, 72px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff7e9;
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 4.3vw, 48px);
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 2px 3px rgba(33,26,20,.85), 0 0 7px rgba(33,26,20,.55);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+body[data-page="persona"] .persona-guide .persona-prev {left: clamp(5px, 1.5vw, 20px)}
+body[data-page="persona"] .persona-guide .persona-next {right: clamp(5px, 1.5vw, 20px)}
+body[data-page="persona"] .persona-guide .persona-side-arrow:hover {
+  color: #fffdf7;
+  text-shadow: 0 2px 4px rgba(33,26,20,.95), 0 0 10px rgba(33,26,20,.7);
+}
+body[data-page="persona"] .persona-guide .persona-preset-nav {
+  bottom: clamp(18px, 3vw, 35px);
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+body[data-page="persona"] .persona-guide .persona-counter {
+  display: block;
+  min-width: 55px;
+  padding: 6px 14px;
+  border: 1px solid rgba(255,249,237,.24);
+  border-radius: 999px;
+  background: rgba(38,32,28,.49);
+  color: #fff7e9;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  line-height: 1.3;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 5px rgba(0,0,0,.09);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+@media(max-width:600px){
+  body[data-page="persona"] .persona-guide .persona-side-arrow {font-size: 33px;width:36px;height:52px}
+  body[data-page="persona"] .persona-guide .persona-prev {left: 2px}
+  body[data-page="persona"] .persona-guide .persona-next {right: 2px}
+  body[data-page="persona"] .persona-guide .persona-preset-nav {bottom: 12px}
+  body[data-page="persona"] .persona-guide .persona-counter {font-size: 12px;padding: 5px 12px;min-width:49px}
+}
+
+/* Compact ivory arrows and unboxed Gothic/sans-serif counter */
+body[data-page="persona"] .persona-guide .persona-side-arrow,
+body[data-page="persona"] .persona-guide .persona-side-arrow:hover {
+  width: clamp(30px, 3.8vw, 42px);
+  height: clamp(44px, 5.5vw, 58px);
+  font-size: clamp(25px, 3.1vw, 36px);
+}
+body[data-page="persona"] .persona-guide .persona-counter {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #fff7e9;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .1em;
+  text-shadow: 0 1px 3px rgba(28,22,18,.8), 0 0 5px rgba(28,22,18,.55);
+}
+@media(max-width:600px){
+  body[data-page="persona"] .persona-guide .persona-side-arrow,
+  body[data-page="persona"] .persona-guide .persona-side-arrow:hover {font-size:26px;width:30px;height:44px;}
+  body[data-page="persona"] .persona-guide .persona-counter {font-size:11px;padding:0;min-width:0;}
+}
