@@ -36,9 +36,84 @@ Promise.all([...assets].map(k=>new Promise(resolve=>{
   ])separate(images[n],c,r,type);
   ready=true;
 });
+
+// Seam-free local fabric/hair motion. The whole transparent image is warped in
+// one WebGL pass; no pieces are cut out, so there are no separating edges.
+const warpCache={};
+function makeWarp(im){
+  try{
+    const cv=document.createElement('canvas');
+    const scale=Math.min(1,900/im.naturalWidth);
+    cv.width=Math.round(im.naturalWidth*scale);
+    cv.height=Math.round(im.naturalHeight*scale);
+    const gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true});
+    if(!gl)return null;
+    const vs=`attribute vec2 p;varying vec2 uv;void main(){uv=vec2((p.x+1.)*.5,(1.-p.y)*.5);gl_Position=vec4(p,0.,1.);}`;
+    const fs=`precision mediump float;
+      varying vec2 uv;uniform sampler2D tex;uniform float time;uniform float kind;uniform float amp;
+      float blob(vec2 p,vec2 c,vec2 r){vec2 q=(p-c)/r;return exp(-dot(q,q)*2.0);}
+      void main(){
+        vec2 d=vec2(0.);
+        if(kind<0.5){
+          // Dragon: braided hair to the right, and outer robe/sleeve.
+          float braid=blob(uv,vec2(.825,.515),vec2(.19,.22));
+          braid*=smoothstep(.36,.52,uv.y);
+          d.x+=braid*sin(time*1.55+uv.y*3.2)*.014*amp;
+          d.y+=braid*cos(time*1.55+uv.x*3.0)*.006*amp;
+          float sleeve=blob(uv,vec2(.13,.81),vec2(.24,.34))
+                      +blob(uv,vec2(.92,.88),vec2(.22,.34));
+          d.x+=sleeve*sin(time*1.18+uv.y*3.)*.005*amp;
+        }else{
+          // King: cape outer edge and tips of fringe; face/epaulettes stay still.
+          float cape=blob(uv,vec2(.89,.85),vec2(.26,.36));
+          cape*=smoothstep(.55,.76,uv.y);
+          d.x+=cape*sin(time*1.25+uv.y*2.7)*.014*amp;
+          d.y+=cape*cos(time*1.25+uv.x*2.)*.004*amp;
+          float fringe=blob(uv,vec2(.56,.17),vec2(.14,.13));
+          d.x+=fringe*sin(time*1.65+uv.y*5.)*.004*amp;
+        }
+        vec2 sampleUV=uv-d;
+        if(sampleUV.x<0.||sampleUV.x>1.||sampleUV.y<0.||sampleUV.y>1.){gl_FragColor=vec4(0.);return;}
+        gl_FragColor=texture2D(tex,sampleUV);
+      }`;
+    function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}
+    const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+    gl.uniform1i(gl.getUniformLocation(prog,'tex'),0);
+    return {cv,gl,prog,t:gl.getUniformLocation(prog,'time'),k:gl.getUniformLocation(prog,'kind'),a:gl.getUniformLocation(prog,'amp')};
+  }catch(e){console.warn('Cover warp fallback:',e);return null;}
+}
+function animatedCharacter(im,key,t,st){
+  if(reduce.matches || !st.fx?.characterMotion)return im;
+  const strength=(key==='king'?st.fx.kingMotion:st.fx.dragonMotion)||0;
+  if(strength<=0)return im;
+  const id=key+'|'+(im.currentSrc||im.src);
+  if(!(id in warpCache))warpCache[id]=makeWarp(im);
+  const o=warpCache[id];if(!o)return im;
+  const gl=o.gl;
+  gl.viewport(0,0,o.cv.width,o.cv.height);
+  gl.useProgram(o.prog);
+  gl.uniform1f(o.t,t);
+  gl.uniform1f(o.k,key==='king'?1:0);
+  gl.uniform1f(o.a,Math.min(2,Math.max(.6,strength/3)));
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  return o.cv;
+}
+
 function layer(c,key,l,w,h,t,st){if(!l?.visible)return;const im=images[l.asset];if(!im)return;let ww,hh;if(key==='bg'){let k=Math.max(w/im.width,h/im.height)*l.s/100;ww=im.width*k;hh=im.height*k}else if(key==='king'||key==='dragon'){hh=h*l.s/100;ww=hh*im.width/im.height}else{ww=w*l.s/100;hh=ww*im.height/im.width}
-const ch=key==='king'||key==='dragon',f=st.fx,phase=t*(f.motionSpeed||.8)*.8+(key==='dragon'?1.7:0),strength=ch&&f.characterMotion?(key==='king'?f.kingMotion:f.dragonMotion)||0:0,breath=Math.sin(phase)*strength/65;
-c.save();c.translate(w*l.x/100+Math.sin(phase*.7)*strength*w/340,h*l.y/100);if(ch)c.scale(1+breath*.25,1+breath);c.rotate((l.angle||0)*Math.PI/180);c.scale(l.flip?-1:1,1);c.globalAlpha=(l.opacity??100)/100;c.filter=`brightness(${l.bright??100}%) contrast(${l.contrast??100}%) saturate(${l.saturation??100}%)`;c.drawImage(im,-ww/2,-hh*(ch?1:.5),ww,hh);c.restore()}
+const ch=key==='king'||key==='dragon',f=st.fx,phase=t*(f.motionSpeed||.8)*.8+(key==='dragon'?1.7:0),strength=ch&&f.characterMotion?(key==='king'?f.kingMotion:f.dragonMotion)||0:0,breath=Math.sin(phase)*strength/100;
+c.save();c.translate(w*l.x/100+Math.sin(phase*.7)*strength*w/500,h*l.y/100);if(ch)c.scale(1+breath*.25,1+breath);c.rotate((l.angle||0)*Math.PI/180);c.scale(l.flip?-1:1,1);c.globalAlpha=(l.opacity??100)/100;c.filter=`brightness(${l.bright??100}%) contrast(${l.contrast??100}%) saturate(${l.saturation??100}%)`;c.drawImage(ch?animatedCharacter(im,key,t,st):im,-ww/2,-hh*(ch?1:.5),ww,hh);c.restore()}
 function rand(n){let x=Math.sin(n*127.1+78.233)*43758.5453;return x-Math.floor(x)}
 function petals(c,w,h,t,st){
   const f=st.fx;if(!f.petals||!sprite.length)return;
