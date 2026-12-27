@@ -1614,3 +1614,37 @@ input,textarea,select,button{min-width:0}
  .character-detail .character-story-body{font-size:13px;line-height:1.65}
  .character-detail .character-trait{grid-template-columns:minmax(4.5em,max-content) minmax(0,1fr);gap:7px}
 }
+
+
+/* World setting tables: stable two-column layout across desktop and mobile.
+   Explicit widths avoid the subgrid fallback that stacked labels above values. */
+.world-guide .world-rows,
+#world-sec-life .world-rows{
+  display:block;
+}
+.world-guide .world-row,
+#world-sec-life .world-row{
+  display:grid;
+  grid-template-columns:110px minmax(0,1fr);
+  column-gap:18px;
+  align-items:start;
+}
+.world-guide .world-row dt,
+#world-sec-life .world-row dt{
+  grid-column:1;
+  text-align:left;
+  margin:0;
+}
+.world-guide .world-row dd,
+#world-sec-life .world-row dd{
+  grid-column:2;
+  margin:0;
+  min-width:0;
+}
+@media(max-width:600px){
+  .world-guide .world-row,
+  #world-sec-life .world-row{
+    grid-template-columns:5.5em minmax(0,1fr);
+    column-gap:12px;
+  }
+}
