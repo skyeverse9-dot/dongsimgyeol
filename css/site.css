@@ -1582,3 +1582,15 @@ input,textarea,select,button{min-width:0}
   }
   .character-trait strong{white-space:nowrap}
 }
+
+/* 2026-12: palace quarters notes, palace-life columns, mobile stat prompts. */
+.palace-guide .palace-note p{margin:0 0 5px;line-height:1.65}
+.palace-guide .palace-note p:last-child{margin-bottom:0}
+#world-sec-life .world-rows{grid-template-columns:fit-content(24%) minmax(0,1fr)}
+#world-sec-life .world-row{grid-template-columns:minmax(0,5em) minmax(0,1fr);column-gap:8px}
+@supports(grid-template-columns:subgrid){#world-sec-life .world-row{grid-template-columns:subgrid}}
+@media(max-width:600px){
+ .growth-stat-header{display:block;margin-bottom:17px}
+ .growth-stat-header .growth-heading{display:block;margin:0 0 5px}
+ .growth-stat-header .growth-question{display:block;margin:0;font-size:14px}
+}
