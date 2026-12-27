@@ -1548,3 +1548,37 @@ input,textarea,select,button{min-width:0}
 @media(max-width:700px){
  #home #cover .cover-cta { bottom:32px !important; }
 }
+
+/* Mobile character biography: full-width section labels and readable copy. */
+@media (max-width:600px){
+  .character-facts{display:block}
+  .character-fact{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:5px;
+    padding:17px 0 19px;
+  }
+  .character-fact dt{
+    grid-column:1;
+    text-align:left;
+    font-size:14px;
+    line-height:1.55;
+    margin:0;
+  }
+  .character-fact dd{
+    grid-column:1;
+    min-width:0;
+    font-size:14px;
+    line-height:1.8;
+    margin:0;
+    overflow-wrap:break-word;
+    word-break:keep-all;
+  }
+  .character-trait{
+    display:grid;
+    grid-template-columns:3.25em minmax(0,1fr);
+    column-gap:10px;
+    align-items:start;
+  }
+  .character-trait strong{white-space:nowrap}
+}
