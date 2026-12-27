@@ -37,8 +37,8 @@ Promise.all([...assets].map(k=>new Promise(resolve=>{
   ready=true;
 });
 function layer(c,key,l,w,h,t,st){if(!l?.visible)return;const im=images[l.asset];if(!im)return;let ww,hh;if(key==='bg'){let k=Math.max(w/im.width,h/im.height)*l.s/100;ww=im.width*k;hh=im.height*k}else if(key==='king'||key==='dragon'){hh=h*l.s/100;ww=hh*im.width/im.height}else{ww=w*l.s/100;hh=ww*im.height/im.width}
-const ch=key==='king'||key==='dragon',f=st.fx,phase=t*(f.motionSpeed||.8)*.8+(key==='dragon'?1.7:0),strength=ch&&f.characterMotion?(key==='king'?f.kingMotion:f.dragonMotion)||0:0,breath=Math.sin(phase)*strength/100;
-c.save();c.translate(w*l.x/100+Math.sin(phase*.7)*strength*w/500,h*l.y/100);if(ch)c.scale(1+breath*.25,1+breath);c.rotate((l.angle||0)*Math.PI/180);c.scale(l.flip?-1:1,1);c.globalAlpha=(l.opacity??100)/100;c.filter=`brightness(${l.bright??100}%) contrast(${l.contrast??100}%) saturate(${l.saturation??100}%)`;c.drawImage(im,-ww/2,-hh*(ch?1:.5),ww,hh);c.restore()}
+const ch=key==='king'||key==='dragon',f=st.fx,phase=t*(f.motionSpeed||.8)*.8+(key==='dragon'?1.7:0),strength=ch&&f.characterMotion?(key==='king'?f.kingMotion:f.dragonMotion)||0:0,breath=Math.sin(phase)*strength/65;
+c.save();c.translate(w*l.x/100+Math.sin(phase*.7)*strength*w/340,h*l.y/100);if(ch)c.scale(1+breath*.25,1+breath);c.rotate((l.angle||0)*Math.PI/180);c.scale(l.flip?-1:1,1);c.globalAlpha=(l.opacity??100)/100;c.filter=`brightness(${l.bright??100}%) contrast(${l.contrast??100}%) saturate(${l.saturation??100}%)`;c.drawImage(im,-ww/2,-hh*(ch?1:.5),ww,hh);c.restore()}
 function rand(n){let x=Math.sin(n*127.1+78.233)*43758.5453;return x-Math.floor(x)}
 function petals(c,w,h,t,st){
   const f=st.fx;if(!f.petals||!sprite.length)return;
