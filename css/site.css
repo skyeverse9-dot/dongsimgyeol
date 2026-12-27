@@ -1675,3 +1675,20 @@ input,textarea,select,button{min-width:0}
 .character-detail .character-trait{grid-template-columns:4em minmax(0,1fr);column-gap:8px}
 @media(max-width:700px){#home #cover .hero-head .title{top:12.5%!important}}
 @media(max-width:640px){.character-detail .character-trait{grid-template-columns:3.7em minmax(0,1fr);column-gap:6px}}
+
+/* Mobile character profile: tighter sublabel/value columns */
+@media(max-width:640px){
+ .character-detail .character-trait{grid-template-columns:3.35em minmax(0,1fr);column-gap:4px}
+}
+
+/* Desktop character profile: group major labels, minor labels and values more closely. */
+@media (min-width:701px){
+  .character-detail .character-fact{
+    grid-template-columns:clamp(96px,calc(19% - 24px),170px) minmax(0,1fr);
+    column-gap:12px;
+  }
+  .character-detail .character-trait{
+    grid-template-columns:3.6em minmax(0,1fr);
+    column-gap:5px;
+  }
+}
