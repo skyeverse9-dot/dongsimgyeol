@@ -1668,3 +1668,10 @@ input,textarea,select,button{min-width:0}
 /* Home cover only: hide genre labels and scale calligraphy to 85% without shifting its center. */
 #home #cover .hero-head .genre{display:none!important}
 #home #cover .hero-head .title{background-size:85% auto!important}
+
+/* 2026-12-27: cover title closer to copy, compact character metadata. */
+#home #cover .hero-head .title{top:14.5%!important}
+.character-detail .character-tag{font-size:12.5px}
+.character-detail .character-trait{grid-template-columns:4em minmax(0,1fr);column-gap:8px}
+@media(max-width:700px){#home #cover .hero-head .title{top:12.5%!important}}
+@media(max-width:640px){.character-detail .character-trait{grid-template-columns:3.7em minmax(0,1fr);column-gap:6px}}
