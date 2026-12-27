@@ -495,14 +495,14 @@ function renderEndings(parent){
  for(const offset of [-3,-2,-1,0,1,2,3]){
   const i=(endingIndex+offset+n)%n,c=cards[i],center=offset===0,revealed=endingRevealed.has(c.key);
   const b=el('button','ending-card'+(revealed?' revealed':''));b.type='button';b.id='ending-card'+offset;b.dataset.offset=offset;if(Math.abs(offset)===3){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}b.style.setProperty('--grade-color',endingGrades[c.grade]||endingGrades.N);
-  b.setAttribute('aria-label',center?(revealed?'이미지 숨기기: ':'이미지 보기: ')+c.name:'엔딩 이동: '+c.name);
+  b.setAttribute('aria-label',center?(revealed?'열린 엔딩 이미지: ':'이미지 보기: ')+c.name:'엔딩 이동: '+c.name);
   if(center)b.setAttribute('aria-pressed',String(revealed));
   const front=el('div','ending-face ending-front'),back=el('div','ending-face ending-back');front.hidden=!center;back.hidden=center;front.setAttribute('aria-hidden',String(!center));back.setAttribute('aria-hidden','true');
   if(c.image?.src){const im=el('img');im.src=c.image.src;im.draggable=false;im.alt=center&&revealed?c.name+' 엔딩 이미지':'';front.append(im)}else{const ph=el('div','ending-image-placeholder');ph.innerHTML=icon('images');front.append(ph)}
-  const over=el('div','ending-card-overlay');over.innerHTML=icon(revealed?'close':'images');over.append(el('span','',revealed?'이미지 숨기기':'이미지 보기'));front.append(over);
+  if(!revealed){const over=el('div','ending-card-overlay');over.innerHTML=icon('images');over.append(el('span','','이미지 보기'));front.append(over)}
   const backFrame=el('div','frame');backFrame.setAttribute('aria-hidden','true');for(const position of ['tl','tr','bl','br'])backFrame.append(el('span','corner '+position));back.append(backFrame);
   b.append(front,back);b._endingFront=front;b._endingBack=back;
-  b.onclick=()=>{if(Date.now()<endingSuppressUntil||animating)return;if(!center){if(Math.abs(offset)===1)animateStep(offset);else select(i);return}if(endingRevealed.has(c.key))endingRevealed.delete(c.key);else endingRevealed.add(c.key);renderEndings(parent);document.getElementById('ending-card0')?.focus({preventScroll:true})};
+  b.onclick=()=>{if(Date.now()<endingSuppressUntil||animating)return;if(!center){if(Math.abs(offset)===1)animateStep(offset);else select(i);return}if(endingRevealed.has(c.key))return;endingRevealed.add(c.key);renderEndings(parent);document.getElementById('ending-card0')?.focus({preventScroll:true})};
   b.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();animateStep(e.key==='ArrowRight'?1:-1,'ending-card0')}};
   flow.append(b);
  }

@@ -1648,3 +1648,12 @@ input,textarea,select,button{min-width:0}
     column-gap:12px;
   }
 }
+
+/* World background tables: desktop right-aligned headings; compact mobile labels. */
+@media(min-width:601px){
+ .world-guide .world-row dt,#world-sec-life .world-row dt{text-align:right}
+}
+@media(max-width:600px){
+ .world-guide .world-row,#world-sec-life .world-row{grid-template-columns:5.5em minmax(0,1fr);column-gap:6px}
+ .world-guide .world-row dt,#world-sec-life .world-row dt{text-align:left}
+}
