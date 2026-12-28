@@ -245,3 +245,12 @@ body[data-page="persona"] .persona-guide .persona-counter {
   body[data-page="persona"] .persona-guide .persona-side-arrow:hover {font-size:26px;width:30px;height:44px;}
   body[data-page="persona"] .persona-guide .persona-counter {font-size:11px;padding:0;min-width:0;}
 }
+
+/* Mobile only: compact persona introduction text. */
+@media (max-width: 600px) {
+  body[data-page="persona"] .persona-detail .persona-intro {
+    font-size: 13px;
+    line-height: 1.55;
+    letter-spacing: -0.02em;
+  }
+}
