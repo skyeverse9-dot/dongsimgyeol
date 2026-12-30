@@ -229,6 +229,76 @@ body:has(.scroll-book){--reader-bar-width:760px}
  border-left:0!important;
  font-weight:700!important;
 }
+
+/* Reader interaction polish: page mode is viewport-locked; scroll mode stays scrollable. */
+html,body{max-width:100%;overflow-x:clip}
+html{scrollbar-gutter:auto}
+html.page-reading,html.page-reading body{height:100%;height:100dvh;overflow:hidden!important;overscroll-behavior:none}
+body{min-width:0}
+body.page-reading{padding-top:var(--top-bar-height);padding-bottom:var(--bottom-bar-height)}
+body.page-reading .main{height:calc(100dvh - var(--top-bar-height) - var(--bottom-bar-height));min-height:0;padding:0 4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+body.page-reading #readerView{width:100%;min-width:0;max-height:100%;display:flex;align-items:center;justify-content:center}
+body.page-reading .reader{width:100%;min-width:0;align-items:center}
+body.page-reading .book{--page-w:min(100%,calc((100dvh - var(--top-bar-height) - var(--bottom-bar-height) - 20px)*1480/2100),690px)}
+body.page-reading .book.spread{--page-w:min(100%,calc((100dvh - var(--top-bar-height) - var(--bottom-bar-height) - 20px)*2960/2100),1380px)}
+body.page-reading .book{transform-origin:center center;z-index:1}
+body.page-reading .book.is-zoomed{z-index:20;cursor:grab;touch-action:none}
+body.page-reading .book.is-zoomed:active{cursor:grabbing}
+body.page-reading .reader{overflow:visible}
+body:not(.page-reading) .main{overflow:visible}
+body:not(.page-reading) .book{transform:none!important}
+body:not(.page-reading) .floating-bottom{position:fixed}
+/* No square hover/active feedback on icon controls. Keyboard focus stays accessible. */
+.top-icon,.bottom-icon,.reader .nav{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;outline-offset:3px;-webkit-tap-highlight-color:transparent}
+.top-icon:hover,.top-icon:active,.top-icon:focus,.bottom-icon:hover,.bottom-icon:active,.bottom-icon:focus,.reader .nav:hover,.reader .nav:active,.reader .nav:focus{background:transparent!important;border:0!important;box-shadow:none!important}
+.top-icon:focus:not(:focus-visible),.bottom-icon:focus:not(:focus-visible),.reader .nav:focus:not(:focus-visible){outline:none!important}
+#readingHint{display:none!important}
+@media(max-width:700px){
+ body.page-reading .main{padding:0!important}
+ body.page-reading #readerView{height:100%;min-height:0}
+ body.page-reading .reader{display:grid;grid-template-columns:1fr 1fr!important;grid-template-rows:minmax(0,1fr) 44px;column-gap:0;row-gap:0;width:100%;height:100%;align-items:center}
+ body.page-reading .book{grid-column:1 / -1;grid-row:1;justify-self:center;align-self:center;--page-w:min(100vw,calc((100dvh - var(--top-bar-height) - var(--bottom-bar-height) - 54px)*1480/2100))!important;max-width:100vw}
+ body.page-reading .reader .nav{grid-row:2;display:flex!important;align-items:center;justify-content:center;width:100%;height:44px;min-height:44px;padding:0!important}
+ body.page-reading .reader #prev{grid-column:1}
+ body.page-reading .reader #next{grid-column:2}
+ body.page-reading .reader .nav[hidden]{display:none!important}
+ body:not(.page-reading) .reader{display:block!important}
+ body:not(.page-reading) .reader .nav{display:none!important}
+ body:not(.page-reading) .book.scroll-book{width:100vw!important;max-width:100%;margin:0 auto}
+ .main{max-width:100%;padding-left:0!important;padding-right:0!important}
+}
+/* Desktop page arrows sit immediately beside the book, not at the outer viewport edges. */
+@media(min-width:701px){
+ body.page-reading .reader{display:flex!important;justify-content:center;align-items:center;gap:clamp(4px,0.9vw,14px);width:100%}
+ body.page-reading .reader .book{flex:0 1 auto;min-width:0;margin:0}
+ body.page-reading .reader .nav{flex:0 0 34px;width:34px;height:52px;padding:0;display:grid;place-items:center}
+ body.page-reading .reader .nav .icon{width:25px;height:25px}
+}
+
+/* Keep the four corner controls inside the actual comic page edges on desktop. */
+@media (min-width:701px){
+ .compact-header,.reader-bottom{width:min(100%,var(--comic-actual-width,1120px))!important;max-width:none!important}
+ .compact-header{padding-left:12px;padding-right:12px}
+ .reader-bottom{padding-left:12px;padding-right:12px}
+ .chapter-list-popup{width:min(100%,var(--comic-actual-width,1120px))!important}
+}
+
+/* Align floating controls to the comic's measured width on ALL screen sizes. */
+.compact-header,.reader-bottom{
+ width:min(100%,var(--comic-actual-width,100vw))!important;
+ max-width:none!important;
+ margin-left:auto!important;margin-right:auto!important;
+}
+.chapter-list-popup{
+ width:min(100%,var(--comic-actual-width,100vw))!important;
+ max-width:none!important;
+ bottom:calc(var(--actual-footer-height,var(--bottom-bar-height)) - 1px)!important;
+ border-bottom:0!important;
+}
+@media(max-width:700px){
+ .compact-header,.reader-bottom{width:min(100%,var(--comic-actual-width,100vw))!important}
+ .chapter-list-popup{width:min(100%,var(--comic-actual-width,100vw))!important}
+}
 </style></head>
 <body>
 <header class="floating-top"><div class="compact-header"><a id="homeLink" class="top-icon" href="#" aria-label="홈페이지로" title="홈페이지로"><svg class="icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg></a><div class="header-current" id="currentComicTitle" aria-live="polite">2012년, 택군례</div><nav id="chapterMenu" class="header-chapters" aria-label="만화 선택" hidden></nav><button id="themeBtn" class="top-icon" aria-label="다크 모드 전환" title="모드 변경"><svg class="icon" id="themeIcon" viewBox="0 0 24 24"></svg></button></div></header>
@@ -240,7 +310,7 @@ body:has(.scroll-book){--reader-bar-width:760px}
 <div class="counter"><span id="counter" aria-live="polite"></span><div class="progress" aria-hidden="true"><span id="progress"></span></div></div>
 <button id="readingToggle" class="bottom-icon" type="button" aria-label="스크롤 모드로 전환" title="스크롤 모드로 전환"><svg id="readingIcon" viewBox="0 0 24 24" class="icon"><path d="M12 4v16M7 9l5-5 5 5M7 15l5 5 5-5"/></svg></button>
 <div class="reading-switch" hidden><button id="pageMode" type="button" aria-pressed="true">페이지</button><button id="scrollMode" type="button" aria-pressed="false">스크롤</button></div>
-</div></div><p class="hint" id="readingHint">책장 가장자리를 잡고 드래그하거나 화살표를 눌러 넘기세요.</p></section>
+</div></div><p class="hint" id="readingHint" hidden></p></section>
 <div class="editor-launch" id="editorLaunch"><button id="editToggle" aria-expanded="false">제작 설정</button></div>
 <section id="editor" class="editor" hidden>
 <h2>만화책 제작 설정</h2><div class="fields"><label class="field">홈페이지 파일명 또는 주소<input id="homeInput" type="text"></label><label class="field">뷰어 제목<input id="brandInput" type="text" maxlength="40"></label></div>
@@ -297,7 +367,7 @@ function updateTabs(){
      b.type='button';b.dataset.volumeIndex=String(j);
      b.onclick=()=>{
        // Update the highlighted row immediately, even while the list remains open.
-       v=j;syncChapterSelection();openVolume(j);
+       v=j;syncChapterSelection();closeChapterList();openVolume(j);
      };
      popup.append(b);
    });
@@ -305,15 +375,63 @@ function updateTabs(){
  syncChapterSelection();
 }
 function updateMeta(){$('currentComicTitle').textContent=current().title;if($('brand'))$('brand').textContent=data.brand||'同心結';document.title=(data.brand||'同心結')+' — 프롤로그';$('homeLink').setAttribute('href',data.home||'궁정로맨스_홈페이지 (4).html');$('chapterTitle').textContent=current().title}
-function updateControls(){const scroll=readingMode==='scroll';$('prev').hidden=scroll;$('next').hidden=scroll;$('counter').parentElement.hidden=scroll;const n=pages().length,i=index(),end=Math.min(n,i+(desktop()?2:1));$('counter').textContent=n?(i+1===end?String(end):(i+1)+'–'+end)+' / '+n:'0 / 0';$('progress').style.width=(n?end/n*100:0)+'%';$('prev').disabled=i<=0||busy;$('next').disabled=!n||end>=n||busy}
-function openVolume(j){v=j;indices[v]=0;reading=true;render();window.scrollTo(0,0)}
+function updateControls(){
+ const scroll=readingMode==='scroll';
+ $('prev').hidden=scroll;$('next').hidden=scroll;
+ // The bottom counter stays visible in both reading modes.
+ $('counter').parentElement.hidden=false;
+ const n=pages().length,i=index(),end=Math.min(n,i+(scroll?1:(desktop()?2:1)));
+ $('counter').textContent=n?(scroll?`${Math.min(n,i+1)} / ${n}`:(i+1===end?String(end):(i+1)+'–'+end)+' / '+n):'0 / 0';
+ $('progress').style.width=(n?end/n*100:0)+'%';
+ $('prev').disabled=i<=0||busy;$('next').disabled=!n||end>=n;
+}
+// Scroll reading: track the page nearest the readable viewport center.
+let scrollCounterFrame=0;
+function updateScrollCounter(){
+ if(readingMode!=='scroll'||!reading)return;
+ const items=$('stage').querySelectorAll(':scope > .page');
+ if(!items.length){$('counter').textContent='0 / 0';$('progress').style.width='0%';return}
+ const topBar=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-bar-height'))||70;
+ const bottomBar=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bottom-bar-height'))||70;
+ const center=topBar+(innerHeight-topBar-bottomBar)/2;
+ let closest=0,distance=Infinity;
+ items.forEach((item,i)=>{const r=item.getBoundingClientRect();const d=Math.abs((r.top+r.bottom)/2-center);if(d<distance){distance=d;closest=i}});
+ indices[v]=closest;
+ $('counter').textContent=`${closest+1} / ${items.length}`;
+ $('progress').style.width=`${(closest+1)/items.length*100}%`;
+}
+function scheduleScrollCounter(){if(scrollCounterFrame)return;scrollCounterFrame=requestAnimationFrame(()=>{scrollCounterFrame=0;updateScrollCounter()})}
+window.addEventListener('scroll',scheduleScrollCounter,{passive:true});
+
+function openVolume(j){v=j;indices[v]=0;reading=true;resetZoom();render();window.scrollTo(0,0)}
 function showShelf(focus=false){reading=false;render();window.scrollTo(0,0);if(focus)$('shelf').children[v]?.focus({preventScroll:true})}
 
 function stageRender(){const i=index(),spread=desktop()&&pages().length>0,book=$('book'),stage=$('stage');book.classList.toggle('spread',spread);stage.classList.remove('arrive');stage.replaceChildren();if(readingMode==='scroll'){book.classList.remove('spread');book.classList.add('scroll-book');pages().forEach((p,j)=>{const page=element('div','page');page.append(nodeFor(j));stage.append(page)});return}book.classList.remove('scroll-book');for(const j of (spread?[i,i+1]:[i])){const page=element('div','page');page.append(nodeFor(j));stage.append(page)}}
-function refreshReader(){token++;busy=false;drag=null;$('book').classList.remove('dragging');$('book').querySelectorAll('.sheet').forEach(n=>n.remove());normalize();stageRender();updateControls();updateMeta()}
+function refreshReader(){syncViewportMode();token++;busy=false;drag=null;$('book').classList.remove('dragging');$('book').querySelectorAll('.sheet').forEach(n=>n.remove());normalize();stageRender();updateControls();updateMeta();if(readingMode==='scroll')requestAnimationFrame(updateScrollCounter)}
 function render(){reading=true;$('shelfView').hidden=true;$('readerView').hidden=false;refreshReader();updateTabs();renderEditor()}
+
+/* Zoom state is reset when changing book, layout or reading mode. */
+let zoomLevel=1,zoomX=0,zoomY=0,zoomPan=null,pinchStart=null;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function syncViewportMode(){const isPage=readingMode==='page'&&reading;document.documentElement.classList.toggle('page-reading',isPage);document.body.classList.toggle('page-reading',isPage)}
+function applyZoom(){const b=$('book');b.classList.toggle('is-zoomed',zoomLevel>1.01);if(zoomLevel<=1.01){zoomX=0;zoomY=0;zoomLevel=1}
+ const r=b.getBoundingClientRect(),baseW=r.width/zoomLevel,baseH=r.height/zoomLevel;
+ zoomX=clamp(zoomX,-Math.max(0,(baseW*zoomLevel-innerWidth)/2+24),Math.max(0,(baseW*zoomLevel-innerWidth)/2+24));
+ zoomY=clamp(zoomY,-Math.max(0,(baseH*zoomLevel-innerHeight)/2+24),Math.max(0,(baseH*zoomLevel-innerHeight)/2+24));
+ b.style.transform=zoomLevel===1?'':`translate3d(${zoomX}px,${zoomY}px,0) scale(${zoomLevel})`;
+}
+function resetZoom(){zoomLevel=1;zoomX=0;zoomY=0;zoomPan=null;pinchStart=null;const b=$('book');b.style.transform='';b.classList.remove('is-zoomed')}
+function setZoom(n){zoomLevel=clamp(n,1,4);applyZoom()}
+// On desktop, Ctrl/Cmd + wheel zooms only while hovering over the comic.
+$('book').addEventListener('wheel',e=>{if(readingMode!=='page'||!(e.ctrlKey||e.metaKey))return;e.preventDefault();setZoom(zoomLevel*Math.exp(-e.deltaY*.007))},{passive:false});
+const dist=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+$('book').addEventListener('touchstart',e=>{if(readingMode!=='page')return;if(e.touches.length===2){pinchStart={distance:dist(e.touches[0],e.touches[1]),zoom:zoomLevel};zoomPan=null;e.preventDefault()}else if(zoomLevel>1.01&&e.touches.length===1){zoomPan={x:e.touches[0].clientX,y:e.touches[0].clientY,ox:zoomX,oy:zoomY};e.preventDefault()}},{passive:false});
+$('book').addEventListener('touchmove',e=>{if(readingMode!=='page')return;if(e.touches.length===2&&pinchStart){setZoom(pinchStart.zoom*dist(e.touches[0],e.touches[1])/Math.max(1,pinchStart.distance));e.preventDefault()}else if(zoomLevel>1.01&&zoomPan&&e.touches.length===1){zoomX=zoomPan.ox+e.touches[0].clientX-zoomPan.x;zoomY=zoomPan.oy+e.touches[0].clientY-zoomPan.y;applyZoom();e.preventDefault()}},{passive:false});
+$('book').addEventListener('touchend',e=>{if(e.touches.length<2)pinchStart=null;if(!e.touches.length)zoomPan=null});
+$('book').addEventListener('dblclick',e=>{if(readingMode==='page'&&zoomLevel>1.01){e.preventDefault();resetZoom()}});
+
 let drag=null,suppressClick=0;
-function canTurn(delta){if(readingMode==='scroll')return false;const target=index()+delta*(desktop()?2:1);return reading&&!busy&&target>=0&&target<pages().length}
+function canTurn(delta){if(readingMode==='scroll'||zoomLevel>1.01)return false;const target=index()+delta*(desktop()?2:1);return reading&&!busy&&target>=0&&target<pages().length}
 function buildSheet(delta){const book=$('book'),spread=desktop(),from=index(),step=spread?2:1,target=from+delta*step;
  const sheet=element('div','sheet '+(delta>0?'forward':'backward'));const front=element('div','page-front'),back=element('div','page-back');
  // Forward: right leaf turns left; backward: left leaf opens to right.
@@ -328,16 +446,16 @@ function finishTurn(delta,commit,sheet,from){const id=++token;busy=true;const st
  function frame(t){if(id!==token)return;const x=Math.min(1,(t-t0)/duration),ease=1-Math.pow(1-x,3),p=start+(end-start)*ease;drawSheet(sheet,delta,p);if(x<1){requestAnimationFrame(frame)}else{if(commit)indices[v]=from+delta*(desktop()?2:1);sheet.remove();busy=false;stageRender();updateControls();updateMeta()}}requestAnimationFrame(frame)
 }
 function turn(delta){if(!canTurn(delta))return;const from=index(),sheet=buildSheet(delta);const target=from+delta*(desktop()?2:1);indices[v]=target;stageRender();indices[v]=from;sheet.dataset.progress='0';drawSheet(sheet,delta,0);finishTurn(delta,true,sheet,from);updateControls()}
-$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);mq.addEventListener('change',render);
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);mq.addEventListener('change',()=>{resetZoom();render()});
 const book=$('book');
-book.addEventListener('pointerdown',e=>{if(readingMode==='scroll'||busy||e.button!==0)return;const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,spread=desktop(),delta=x<.5?-1:1;
+book.addEventListener('pointerdown',e=>{if(readingMode==='scroll'||zoomLevel>1.01||busy||e.button!==0)return;const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,spread=desktop(),delta=x<.5?-1:1;
  // Edges only; on single page the right edge advances, left edge goes back.
  const edge=spread?(delta>0?x>.78:x<.22):(delta>0?x>.72:x<.28);
  if(!edge||!canTurn(delta))return;const from=index(),sheet=buildSheet(delta);const target=from+delta*(spread?2:1);indices[v]=target;stageRender();indices[v]=from;drag={id:e.pointerId,delta,from,x:e.clientX,progress:0,sheet,moved:false};drawSheet(sheet,delta,0);book.classList.add('dragging');try{book.setPointerCapture(e.pointerId)}catch{};e.preventDefault()});
 book.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const r=book.getBoundingClientRect(),leaf=r.width/(desktop()?2:1),dx=e.clientX-drag.x,p=Math.max(0,Math.min(1,(drag.delta>0?-dx:dx)/leaf));drag.progress=p;drag.moved=drag.moved||Math.abs(dx)>7;drag.sheet.dataset.progress=String(p);drawSheet(drag.sheet,drag.delta,p);e.preventDefault()});
 function endDrag(e,cancel=false){if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;book.classList.remove('dragging');suppressClick=Date.now()+400;const commit=!cancel&&(d.progress>.42||(!d.moved&&d.progress===0));finishTurn(d.delta,commit,d.sheet,d.from);e.preventDefault()}
 book.addEventListener('pointerup',e=>endDrag(e));book.addEventListener('pointercancel',e=>endDrag(e,true));
-book.addEventListener('click',e=>{if(readingMode==='scroll'||Date.now()<suppressClick||drag)return;const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;turn(x<.5?-1:1)});
+book.addEventListener('click',e=>{if(readingMode==='scroll'||zoomLevel>1.01||Date.now()<suppressClick||drag)return;const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;turn(x<.5?-1:1)});
 document.addEventListener('keydown',e=>{if(!reading||readingMode==='scroll'||e.target.closest('input,textarea,select,button,a'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}else if(e.target===$('book')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();turn(1)}});
 function closeChapterList(){$('chapterListPopup').hidden=true;$('chapterListToggle').setAttribute('aria-expanded','false')}
 $('chapterListToggle').onclick=()=>{
@@ -353,7 +471,7 @@ document.body.appendChild($('chapterListPopup'));
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#chapterListToggle')&&!e.target.closest('#chapterListPopup'))closeChapterList()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeChapterList()});
 $('readingToggle').onclick=()=>setReadingMode(readingMode==='page'?'scroll':'page');
-$('pageMode').onclick=()=>setReadingMode('page');$('scrollMode').onclick=()=>setReadingMode('scroll');function setReadingMode(mode){readingMode=mode;const scroll=mode==='scroll';$('readingIcon').innerHTML=scroll?'<path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5"/>':'<path d="M12 4v16M7 9l5-5 5 5M7 15l5 5 5-5"/>';$('readingToggle').setAttribute('aria-label',scroll?'페이지 모드로 전환':'스크롤 모드로 전환');$('readingToggle').title=scroll?'페이지 모드로 전환':'스크롤 모드로 전환';$('pageMode').setAttribute('aria-pressed',String(!scroll));$('scrollMode').setAttribute('aria-pressed',String(scroll));$('book').setAttribute('role',scroll?'region':'button');$('book').tabIndex=scroll?-1:0;$('readingHint').textContent=scroll?'아래로 스크롤하여 연속으로 읽으세요.':'책장 가장자리를 잡고 드래그하거나 화살표를 눌러 넘기세요.';render();}
+$('pageMode').onclick=()=>setReadingMode('page');$('scrollMode').onclick=()=>setReadingMode('scroll');function setReadingMode(mode){resetZoom();readingMode=mode;const scroll=mode==='scroll';$('readingIcon').innerHTML=scroll?'<path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5"/>':'<path d="M12 4v16M7 9l5-5 5 5M7 15l5 5 5-5"/>';$('readingToggle').setAttribute('aria-label',scroll?'페이지 모드로 전환':'스크롤 모드로 전환');$('readingToggle').title=scroll?'페이지 모드로 전환':'스크롤 모드로 전환';$('pageMode').setAttribute('aria-pressed',String(!scroll));$('scrollMode').setAttribute('aria-pressed',String(scroll));$('book').setAttribute('role',scroll?'region':'button');$('book').tabIndex=scroll?-1:0;$('readingHint').hidden=true;render();}
 function theme(){const dark=document.documentElement.dataset.theme==='dark';$('themeIcon').innerHTML=dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>':'<path d="M20.7 13.3A9 9 0 0 1 10.7 3.3 9 9 0 1 0 20.7 13.3Z"/>';$('themeBtn').setAttribute('aria-label',dark?'라이트 모드 전환':'다크 모드 전환');$('themeBtn').title=dark?'라이트 모드':'다크 모드'}
 $('themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('royal-guide-theme',t)}catch{}theme()};
 function status(msg){$('status').textContent=msg}
@@ -373,6 +491,33 @@ $('oneFile').onchange=async e=>{const f=e.target.files[0],target=replacement;e.t
 function exportHtml(readOnly){const copy=document.documentElement.cloneNode(true),by=id=>copy.querySelector('#'+id);by('book-data').textContent=JSON.stringify({...data,readOnly}).replace(/</g,'\\u003c');by('stage').replaceChildren();by('stage').className='stage';by('book').className='book';copy.querySelectorAll('.sheet').forEach(x=>x.remove());by('book').classList.remove('dragging');by('shelf').replaceChildren();by('shelfView').hidden=true;by('readerView').hidden=false;by('chapterTabs').replaceChildren();by('chapterMenu').replaceChildren();by('chapterListPopup').replaceChildren();by('chapterListPopup').hidden=true;by('chapterListToggle').setAttribute('aria-expanded','false');by('editVolume').replaceChildren();by('list').replaceChildren();by('editor').hidden=true;by('status').textContent='';by('editToggle').textContent='제작 설정';by('editToggle').setAttribute('aria-expanded','false');by('editorLaunch').hidden=readOnly;by('counter').textContent='';by('progress').style.width='0%';const blob=new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=readOnly?'궁정만화_뷰어.html':'동심결_만화책_편집본.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);status('모든 권과 이미지가 포함된 HTML 저장 파일을 만들었습니다.')}
 $('saveEdit').onclick=()=>exportHtml(false);$('saveRead').onclick=()=>exportHtml(true);
 if(data.readOnly){$('editorLaunch').hidden=true;$('editor').hidden=true}
+
+// Synchronize fixed header/footer width with the visible comic, not the viewport.
+// offsetWidth intentionally ignores zoom transforms, so the bars do not jump while zooming.
+function syncComicBarWidth(){
+ const comic=document.getElementById('book');
+ if(!comic)return;
+ const width=comic.offsetWidth;
+ if(width>0)document.documentElement.style.setProperty('--comic-actual-width',width+'px');
+}
+const comicBarObserver=new ResizeObserver(syncComicBarWidth);
+comicBarObserver.observe(document.getElementById('book'));
+window.addEventListener('resize',syncComicBarWidth,{passive:true});
+
+// Use the footer's REAL rendered height for the tray position: no 1–2px seam.
+function syncFooterHeight(){
+ const footer=document.querySelector('.floating-bottom');
+ if(!footer)return;
+ const h=footer.getBoundingClientRect().height;
+ if(h>0)document.documentElement.style.setProperty('--actual-footer-height',h+'px');
+}
+const footerBarObserver=new ResizeObserver(syncFooterHeight);
+footerBarObserver.observe(document.querySelector('.floating-bottom'));
+window.addEventListener('resize',syncFooterHeight,{passive:true});
+requestAnimationFrame(syncFooterHeight);
+
+requestAnimationFrame(syncComicBarWidth);
+
 // Load the GitHub-generated manifest, rather than the embedded demo pages.
 function showLoadMessage(message){
  let note=document.getElementById('comicLoadNotice');
