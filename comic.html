@@ -304,7 +304,7 @@ function updateTabs(){
  }
  syncChapterSelection();
 }
-function updateMeta(){$('currentComicTitle').textContent=current().title;$('brand').textContent=data.brand||'同心結';document.title=(data.brand||'同心結')+' — 프롤로그';$('homeLink').setAttribute('href',data.home||'궁정로맨스_홈페이지 (4).html');$('chapterTitle').textContent=current().title}
+function updateMeta(){$('currentComicTitle').textContent=current().title;if($('brand'))$('brand').textContent=data.brand||'同心結';document.title=(data.brand||'同心結')+' — 프롤로그';$('homeLink').setAttribute('href',data.home||'궁정로맨스_홈페이지 (4).html');$('chapterTitle').textContent=current().title}
 function updateControls(){const scroll=readingMode==='scroll';$('prev').hidden=scroll;$('next').hidden=scroll;$('counter').parentElement.hidden=scroll;const n=pages().length,i=index(),end=Math.min(n,i+(desktop()?2:1));$('counter').textContent=n?(i+1===end?String(end):(i+1)+'–'+end)+' / '+n:'0 / 0';$('progress').style.width=(n?end/n*100:0)+'%';$('prev').disabled=i<=0||busy;$('next').disabled=!n||end>=n||busy}
 function openVolume(j){v=j;indices[v]=0;reading=true;render();window.scrollTo(0,0)}
 function showShelf(focus=false){reading=false;render();window.scrollTo(0,0);if(focus)$('shelf').children[v]?.focus({preventScroll:true})}
