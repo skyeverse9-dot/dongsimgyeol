@@ -373,31 +373,43 @@ $('oneFile').onchange=async e=>{const f=e.target.files[0],target=replacement;e.t
 function exportHtml(readOnly){const copy=document.documentElement.cloneNode(true),by=id=>copy.querySelector('#'+id);by('book-data').textContent=JSON.stringify({...data,readOnly}).replace(/</g,'\\u003c');by('stage').replaceChildren();by('stage').className='stage';by('book').className='book';copy.querySelectorAll('.sheet').forEach(x=>x.remove());by('book').classList.remove('dragging');by('shelf').replaceChildren();by('shelfView').hidden=true;by('readerView').hidden=false;by('chapterTabs').replaceChildren();by('chapterMenu').replaceChildren();by('chapterListPopup').replaceChildren();by('chapterListPopup').hidden=true;by('chapterListToggle').setAttribute('aria-expanded','false');by('editVolume').replaceChildren();by('list').replaceChildren();by('editor').hidden=true;by('status').textContent='';by('editToggle').textContent='제작 설정';by('editToggle').setAttribute('aria-expanded','false');by('editorLaunch').hidden=readOnly;by('counter').textContent='';by('progress').style.width='0%';const blob=new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=readOnly?'궁정만화_뷰어.html':'동심결_만화책_편집본.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);status('모든 권과 이미지가 포함된 HTML 저장 파일을 만들었습니다.')}
 $('saveEdit').onclick=()=>exportHtml(false);$('saveRead').onclick=()=>exportHtml(true);
 if(data.readOnly){$('editorLaunch').hidden=true;$('editor').hidden=true}
-// GitHub Pages: books.json is generated automatically on every push.
+// Load the GitHub-generated manifest, rather than the embedded demo pages.
+function showLoadMessage(message){
+ let note=document.getElementById('comicLoadNotice');
+ if(!note){note=document.createElement('div');note.id='comicLoadNotice';note.style.cssText='position:fixed;z-index:1000;left:50%;bottom:95px;transform:translateX(-50%);max-width:min(90vw,560px);padding:13px 18px;border-radius:8px;background:#6c4535;color:white;font:14px/1.5 sans-serif;text-align:center;box-shadow:0 5px 20px #0003';document.body.append(note)}
+ note.textContent=message;
+}
 async function loadRepositoryBooks(){
  try{
-  const response=await fetch('./books.json',{cache:'no-store'});
-  if(!response.ok)throw new Error('HTTP '+response.status);
+  const url=new URL('books.json',document.baseURI);
+  url.searchParams.set('_',String(Date.now()));
+  const response=await fetch(url.href,{cache:'no-store'});
+  if(!response.ok)throw new Error('books.json HTTP '+response.status);
   const manifest=await response.json();
-  if(!Array.isArray(manifest.volumes))throw new Error('올바르지 않은 목록 형식');
+  if(!Array.isArray(manifest.volumes))throw new Error('books.json에 volumes 배열이 없습니다.');
   const names={'001':'2012년, 택군례','002':'2027년, 신년하례식','003':'어느 날의 기록'};
-  data.volumes=manifest.volumes.map((volume,j)=>({
+  const volumes=manifest.volumes.map((volume,j)=>({
    title:names[volume.id]||volume.title||('제'+(j+1)+'권'),
    color:['#884638','#436773','#8b785e'][j%3],
    cover:{series:'同心結',label:'',title:names[volume.id]||volume.title||'',subtitle:'',src:'',name:''},
-   pages:(volume.pages||[]).map((path,i)=>({name:(i+1)+'페이지',src:path}))
+   pages:(Array.isArray(volume.pages)?volume.pages:[]).map((path,i)=>({
+    name:(i+1)+'페이지',
+    src:new URL(String(path).replace(/^\/+/,''),document.baseURI).href
+   }))
   }));
-  if(!data.volumes.length)throw new Error('권 정보가 없습니다');
-  indices=data.volumes.map(()=>0);v=0;render();
+  if(!volumes.length)throw new Error('권 정보가 없습니다.');
+  if(volumes.every(vol=>!vol.pages.length))throw new Error('세 권 모두 이미지 목록이 비어 있습니다.');
+  data.volumes=volumes;
+  indices=data.volumes.map(()=>0);v=0;
+  render();
+  // Report missing image URLs visibly rather than silently leaving blank pages.
+  const first=data.volumes.find(vol=>vol.pages.length)?.pages[0];
+  if(first){const probe=new Image();probe.onerror=()=>showLoadMessage('첫 이미지 주소를 열 수 없습니다: '+first.src);probe.src=first.src;}
  }catch(err){
-  $('stage').replaceChildren();
-  const note=element('div','placeholder');
-  note.style.cssText='padding:40px 20px;text-align:center;line-height:1.9';
-  note.textContent='만화 페이지 목록을 불러오지 못했습니다. GitHub Pages에서 열고 books.json 생성 여부를 확인해 주세요. ('+err.message+')';
-  $('stage').append(note);
   console.error('Comic manifest load failed:',err);
+  showLoadMessage('만화 불러오기 실패: '+err.message);
  }
 }
-theme();render();loadRepositoryBooks();
+try{theme();render();loadRepositoryBooks()}catch(err){console.error('Comic viewer initialization failed:',err);showLoadMessage('뷰어 실행 오류: '+err.message)}
 })();
 </script></body></html>
