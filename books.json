@@ -17,12 +17,25 @@
     {
       "id": "002",
       "title": "2027년, 신년하례식",
-      "pages": []
+      "pages": [
+        "books/002/1.png",
+        "books/002/2.png",
+        "books/002/3.png",
+        "books/002/4.png",
+        "books/002/5.png",
+        "books/002/6.png"
+      ]
     },
     {
       "id": "003",
       "title": "어느 날의 기록",
-      "pages": []
+      "pages": [
+        "books/003/1.png",
+        "books/003/2.png",
+        "books/003/3.png",
+        "books/003/4.png",
+        "books/003/5.png"
+      ]
     }
   ]
 }
