@@ -3,7 +3,16 @@
     {
       "id": "001",
       "title": "2012년, 택군례",
-      "pages": []
+      "pages": [
+        "books/001/1.png",
+        "books/001/2.png",
+        "books/001/3.png",
+        "books/001/4.png",
+        "books/001/5.png",
+        "books/001/6.png",
+        "books/001/7.png",
+        "books/001/8.png"
+      ]
     },
     {
       "id": "002",
