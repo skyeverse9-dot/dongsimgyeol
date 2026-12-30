@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark">
+<title>同心結 — 프롤로그</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('royal-guide-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Nanum+Myeongjo:wght@400;700&amp;family=Noto+Serif+TC:wght@400;500&amp;family=Song+Myung&amp;family=Hahmlet:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+<style>
+:root{color-scheme:light;--bg:#F5F3EB;--paper:#FCFAF5;--ink:#49433B;--heading:#6B5A3E;--muted:#81745E;--gold:#A18A5D;--line:#D8CDB9;--red:#91453D;--jade:#4F7E71;--blue:#416E9B;--hover:#EDE7DA;--sans:"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",sans-serif;--serif:"Gowun Batang","Noto Serif TC","AppleMyungjo","Noto Serif CJK KR","Batang",serif;}
+:root[data-theme=dark]{color-scheme:dark;--bg:#211E1A;--paper:#2C2823;--ink:#EAE0CF;--heading:#E0CCAB;--muted:#BAAD99;--gold:#B49A67;--line:#544A3B;--red:#D18B7C;--jade:#91BCAB;--blue:#8DAFD1;--hover:#362F26;}
+*{box-sizing:border-box}html{scrollbar-gutter:stable}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);min-height:100svh;-webkit-font-smoothing:antialiased}button,input,textarea{font:inherit;color:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer;background:var(--paper);border:1px solid var(--line);padding:8px 12px}button:hover:not(:disabled){background:var(--hover);border-color:var(--gold)}button:disabled{opacity:.35;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}a{color:inherit;text-decoration:none}[hidden]{display:none!important}.icon{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rail{max-width:1120px;margin:auto;padding:18px 32px 0}.brand-row{display:flex;justify-content:center;align-items:center;gap:12px;position:relative;min-height:44px}.brand{font:500 26px/1.35 var(--serif);letter-spacing:.12em;color:var(--heading);margin:0}.brand::after{content:"";display:block;background:linear-gradient(90deg,transparent,var(--gold),transparent);width:70%;height:1px;margin:8px auto 0}.volume-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:20px 0 0}.volume-tabs button{min-width:116px;padding:9px 18px;display:flex;justify-content:center;align-items:baseline;gap:8px;font:500 15px/1.5 var(--serif);color:var(--muted)}.volume-tabs b{font:400 11px/1.5 var(--sans);white-space:nowrap;color:var(--gold)}.volume-tabs button[aria-selected=true]{background:var(--hover);color:var(--heading);border-color:var(--gold)}.volume-tabs span{overflow-wrap:anywhere}.main{max-width:1120px;margin:auto;padding:20px 24px 40px}.reader{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:12px}.nav{display:grid;place-items:center;border:0;background:transparent;color:var(--gold);padding:9px 0;height:48px}.nav .icon{width:25px;height:25px}
+.book{--page-w:min(460px,calc((100svh - 220px)*.6667),100%);position:relative;width:var(--page-w);aspect-ratio:2/3;perspective:1800px;isolation:isolate;margin:auto;background:var(--paper);box-shadow:2px 3px 0 var(--line),5px 6px 0 color-mix(in srgb,var(--line) 75%,var(--bg)),0 12px 30px #30251b28;cursor:pointer;touch-action:pan-y;overflow:visible}.book.spread{--page-w:min(920px,calc((100svh - 220px)*1.3333),100%);aspect-ratio:4/3}.stage{display:grid;grid-template-columns:minmax(0,1fr);height:100%;width:100%;position:absolute;inset:0;overflow:hidden}.spread .stage{grid-template-columns:repeat(2,minmax(0,1fr))}.page{min-width:0;overflow:hidden;background:var(--paper);display:grid;place-items:center;position:relative;container-type:inline-size}.page img{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0;pointer-events:none}.page::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 5px 0 12px #39311c10}.spread .page:first-child::after{box-shadow:inset -10px 0 15px -12px #30241965}.spread .page:last-child::after{box-shadow:inset 10px 0 15px -12px #30241965}.spread .stage:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:#4738252c;pointer-events:none}.sheet{position:absolute;inset:0;z-index:5;pointer-events:none;transform-origin:left center;overflow:hidden;backface-visibility:hidden;container-type:inline-size}.spread .sheet{left:50%;width:50%}.sheet.forward{animation:forward .42s cubic-bezier(.42,.04,.48,1) forwards}.sheet.backward{animation:backward .42s cubic-bezier(.42,.04,.48,1) forwards}.sheet::after{background:linear-gradient(90deg,#30241822,transparent 45%,#fff3);box-shadow:none}@keyframes forward{0%{transform:rotateY(0)}100%{transform:rotateY(-105deg)}}@keyframes backward{0%{transform:rotateY(-105deg)}100%{transform:rotateY(0)}}.stage.arrive{animation:arrive .24s ease-out}@keyframes arrive{from{opacity:.5;transform:translateX(var(--arrive-offset,0))}to{opacity:1;transform:translateX(0)}}
+.placeholder{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12%;gap:12px;color:var(--muted);background:var(--paper)}.placeholder .number{font:400 clamp(28px,14cqw,55px)/1.2 var(--serif);color:var(--gold)}.placeholder p{margin:0;font:12px var(--sans)}.cover-design{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;padding:12%;background:var(--bg);color:var(--heading);overflow:hidden;isolation:isolate}.frame{position:absolute;inset:5.5%;pointer-events:none;color:var(--gold);z-index:-1;border:1px solid currentColor}.frame:before{content:"";position:absolute;inset:5px;border:1px solid currentColor}.corner{position:absolute;width:38px;height:38px;overflow:visible}.corner.tl{top:-1px;left:-1px}.corner.tr{top:-1px;right:-1px;transform:scaleX(-1)}.corner.bl{bottom:-1px;left:-1px;transform:scaleY(-1)}.corner.br{bottom:-1px;right:-1px;transform:scale(-1)}.cover-series{position:absolute;top:13%;left:9%;right:9%;font:400 clamp(20px,8cqw,36px)/1.3 var(--serif);letter-spacing:.12em;overflow-wrap:anywhere}.cover-label{font:400 clamp(11px,4cqw,17px)/1.5 var(--serif);letter-spacing:.18em;color:var(--gold);margin:0 0 14px}.cover-title{font:400 clamp(27px,10cqw,48px)/1.35 var(--serif);letter-spacing:.08em;word-break:keep-all;overflow-wrap:anywhere;margin:0;max-width:100%}.cover-rule{width:55%;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}.cover-subtitle{font:400 clamp(12px,4cqw,19px)/1.6 var(--serif);white-space:pre-line;overflow-wrap:anywhere;max-width:100%;color:var(--muted);margin:0}
+.counter{text-align:center;margin:20px auto 0;display:flex;justify-content:center;align-items:center;gap:13px;font:13px var(--sans);font-variant-numeric:tabular-nums;color:var(--muted)}.progress{width:110px;height:2px;background:var(--line)}.progress span{display:block;height:100%;background:var(--gold);transition:width .2s}.hint{text-align:center;color:var(--muted);font-size:11px;margin:10px 0 0}.floating-controls{position:fixed;z-index:10;right:max(22px,calc((100vw - 1120px)/2 + 16px));bottom:max(26px,calc(env(safe-area-inset-bottom) + 14px));display:flex;flex-direction:column;gap:8px;align-items:center}.floating-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:0;background:rgba(82,63,45,.94);color:#f5f3eb;padding:0;transition:background .15s}.floating-btn:hover:not(:disabled){background:#705b43;border:0}.floating-btn .icon{width:20px;height:20px}:root[data-theme=dark] .floating-btn{background:rgba(239,230,215,.94);color:#4d3a27}:root[data-theme=dark] .floating-btn:hover{background:#fff2de}
+.editor-launch{text-align:center;margin-top:14px}.editor-launch button{border:0;background:transparent;color:var(--muted);font-size:12px}.editor{max-width:760px;margin:16px auto 0;border:1px solid var(--line);background:var(--paper);padding:20px;font:13px/1.5 var(--sans)}.editor h2{font:600 19px var(--serif);color:var(--heading);margin:0 0 8px}.editor h3{font:600 16px var(--serif);color:var(--heading);margin:20px 0 10px;padding-top:12px;border-top:1px solid var(--line)}.editor p{font-size:12px;line-height:1.6;color:var(--muted);margin:5px 0 14px}.editor-actions{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}.editor button{font-size:12px;padding:7px 10px}.primary{background:var(--heading);color:var(--bg);border-color:var(--heading)}.primary:hover:not(:disabled){background:var(--heading);opacity:.86}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:grid;gap:5px;min-width:0;font-size:12px;color:var(--muted)}.field input{width:100%;min-width:0;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:0;color:var(--ink)}.page-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:350px;overflow:auto}.page-list li{display:flex;align-items:center;gap:10px;min-width:0;border-bottom:1px solid var(--line);padding:8px 0}.thumb{width:36px;height:46px;display:grid;place-items:center;background:var(--hover);font-size:10px;flex:none}.thumb img{width:100%;height:100%;object-fit:contain}.pname{flex:1;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status{min-height:18px;color:var(--jade);font-size:12px;overflow-wrap:anywhere}
+@media(max-width:700px){.rail{padding:14px 12px 0}.brand{font-size:23px}.volume-tabs{gap:6px;margin-top:16px}.volume-tabs button{flex:0 1 auto;min-width:0;padding:8px 12px;font-size:14px}.main{padding:16px 8px 40px}.reader{grid-template-columns:25px minmax(0,1fr) 25px;gap:1px}.nav .icon{width:21px;height:21px}.book{--page-w:min(100%,460px,max(185px,calc((100svh - 190px)*.6667)))}.floating-controls{right:15px;bottom:max(18px,calc(env(safe-area-inset-bottom) + 10px))}.floating-btn{width:38px;height:38px}.editor{padding:12px}.page-list li{gap:5px}.editor button{padding:6px 7px}.pname{font-size:11px}.counter{margin-top:16px}.hint{font-size:10px}.cover-label{margin-bottom:10px}}
+@media(max-height:500px) and (orientation:landscape){.book{--page-w:min(100%,280px)}.book.spread{--page-w:min(100%,560px)}.main{padding-top:12px}}
+@media(prefers-reduced-motion:reduce){.sheet,.stage.arrive{animation-duration:1ms!important}.progress span{transition:none}}
+
+/* Shelf and reader: shared header, independent views. */
+.rail{max-width:1120px;padding:22px 32px 0}
+.brand-row{display:grid;grid-template-columns:40px 1fr 40px;gap:8px;min-height:48px;text-align:center}
+.brand{font:400 clamp(29px,4.4vw,43px)/1.2 var(--serif);letter-spacing:.15em;padding-left:.15em}
+.brand::after{width:72px;margin-top:12px}
+.top-icon{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;background:transparent;color:var(--heading);justify-self:center}
+.top-icon:hover:not(:disabled){background:var(--hover);border:0}
+.top-icon .icon{width:22px;height:22px}
+.main{padding-top:22px}
+.shelf{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(18px,4vw,42px);max-width:1000px;margin:26px auto 40px;padding:8px 12px 14px}
+.shelf-book{position:relative;isolation:isolate;container-type:inline-size;display:block;flex:0 1 250px;width:250px;max-width:calc((100% - 18px)/2);aspect-ratio:2/3;background:transparent;border:0;padding:0;text-align:center;border-radius:2px 5px 5px 2px;box-shadow:3px 4px 0 var(--line),5px 6px 0 color-mix(in srgb,var(--line) 70%,var(--bg)),0 10px 27px #39291c24;transition:transform .22s ease,box-shadow .22s ease;overflow:visible}
+.shelf-book:hover:not(:disabled){background:transparent;transform:translateY(-5px);box-shadow:3px 4px 0 var(--line),5px 6px 0 color-mix(in srgb,var(--line) 70%,var(--bg)),0 15px 28px #39291c30}
+.shelf-book:active{transform:translateY(0)}
+.shelf-book .cover-design{--cover-bg:#30271f;--cover-ink:#f1e5cb;--cover-gold:#c6a975;--cover-muted:#cdbb9a;background:var(--cover-bg);color:var(--cover-ink);border-radius:2px 5px 5px 2px;padding:12% 12% 12% 14%;overflow:hidden}
+:root[data-theme=dark] .shelf-book .cover-design{--cover-bg:#eee9db;--cover-ink:#63523c;--cover-gold:#9d8151;--cover-muted:#817058}
+.shelf-book .cover-design::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0002 0%,#ffffff0c 2%,#0002 4%,transparent 8%);border-radius:inherit}
+.shelf-book .frame{inset:6.5%;color:var(--cover-gold)}
+.shelf-book .frame:before{inset:4px}
+.shelf-book .corner{width:24px;height:24px}
+.shelf-book .cover-series{font-size:clamp(14px,7.8cqw,22px);top:15%;letter-spacing:.16em;color:var(--cover-muted)}
+.shelf-book .cover-label{font-size:clamp(10px,4.6cqw,13px);color:var(--cover-gold);letter-spacing:.15em;margin-bottom:10px}
+.shelf-book .cover-title{font-size:clamp(19px,11cqw,32px);line-height:1.5;letter-spacing:.04em;color:var(--cover-ink)}
+.shelf-book .cover-rule{background:linear-gradient(90deg,transparent,var(--cover-gold),transparent);margin:13px auto;width:45%}
+.shelf-book .cover-subtitle{font-size:clamp(10px,4.7cqw,13px);color:var(--cover-muted)}
+.reader-head{max-width:900px;display:grid;grid-template-columns:70px minmax(0,1fr) 70px;align-items:center;margin:0 auto 14px}
+.reader-head h2{margin:0;text-align:center;font:500 19px/1.5 var(--serif);color:var(--heading);overflow-wrap:anywhere}
+.back-shelf{display:flex;align-items:center;justify-content:flex-start;gap:3px;background:transparent;border:0;color:var(--muted);padding:7px 0;font-size:13px}
+.back-shelf .icon{width:16px;height:16px}
+.book{--page-w:min(460px,calc((100svh - 240px)*.6667),100%)}
+.book.spread{--page-w:min(920px,calc((100svh - 240px)*1.3333),100%)}
+.editor-launch{margin:16px 0 0}
+.field select{width:100%;min-width:0;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:0;color:var(--ink);font:inherit}
+@media(max-width:700px){.rail{padding:14px 16px 0}.brand-row{min-height:45px}.brand{font-size:30px}.main{padding-top:18px}.shelf{gap:16px;margin:22px auto 32px;padding:4px 12px 10px}.shelf-book{flex-basis:210px;max-width:calc((100% - 16px)/2)}.shelf-book .frame:before{inset:3px}.shelf-book .corner{width:17px;height:17px}.reader-head{margin:0 20px 12px;grid-template-columns:50px minmax(0,1fr) 50px}.reader-head h2{font-size:17px}.book{--page-w:min(100%,460px,max(185px,calc((100svh - 220px)*.6667)))}}
+@media(max-height:500px) and (orientation:landscape){.book{--page-w:min(100%,280px)}.book.spread{--page-w:min(100%,560px)}}
+@media(prefers-reduced-motion:reduce){.shelf-book{transition:none}}
+
+/* Direct-to-page three-chapter reader */
+.chapter-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 8px;max-width:1050px;padding:0 8px}
+.chapter-tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:10px 17px;font:500 14px/1.4 var(--serif);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chapter-tab:hover{background:var(--hover)}
+.chapter-tab[aria-current=page]{border-color:var(--gold);color:var(--heading);background:var(--hover)}
+.reader-head{margin-top:12px}
+@media(max-width:700px){.chapter-tabs{gap:5px;padding:0 4px}.chapter-tab{font-size:12px;padding:9px 8px;flex:1 1 auto}.reader-head{margin-top:10px}}
+
+/* 1480×2100 원고 비율 · 최소형 헤더 */
+.compact-header{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 16px 10px;background:var(--bg);position:relative;z-index:20}
+.header-btn{height:46px;border:1px solid var(--line);background:transparent;color:var(--heading);font:500 16px/1.4 var(--serif);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;cursor:pointer;white-space:nowrap}
+.header-btn:hover{background:var(--hover);border-color:var(--gold)}.home-btn{width:48px;padding:0}.home-btn .icon,.mode-btn .icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}.chapter-select-wrap{position:relative;min-width:0}.chapter-picker{min-width:245px;justify-content:space-between;border-color:var(--gold);background:var(--hover)}.chevron{font-size:19px;color:var(--gold)}.chapter-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:230px;background:var(--bg);border:1px solid var(--gold);box-shadow:0 12px 32px #0004;z-index:50}.chapter-menu[hidden]{display:none}.chapter-menu button{display:block;width:100%;padding:13px 15px;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--heading);font:500 15px var(--serif);cursor:pointer}.chapter-menu button:hover,.chapter-menu button[aria-current=page]{background:var(--hover)}.chapter-menu button:last-child{border-bottom:0}
+.chapter-tabs,.reader-head,.rail{display:none!important}.main{max-width:1460px;padding:10px 16px 36px}.reader{grid-template-columns:42px minmax(0,1fr) 42px;gap:10px}
+.book{--page-w:min(100%,calc((100svh - 175px)*1480/2100),560px);aspect-ratio:1480/2100;touch-action:pan-y;cursor:default}.book.spread{--page-w:min(100%,calc((100svh - 175px)*2960/2100),1120px);aspect-ratio:2960/2100}
+.book .stage{overflow:hidden}.page{aspect-ratio:1480/2100}.page img{object-fit:fill}.book.spread .page{aspect-ratio:1480/2100}
+.book .sheet{animation:none!important;pointer-events:none;transform-style:preserve-3d;overflow:visible;backface-visibility:visible;will-change:transform;box-shadow:1px 0 8px #0002}
+.book .sheet::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff0 0%,#fff2 55%,#17120d2d 100%);pointer-events:none;z-index:2}
+.book .sheet::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100b0636 0%,transparent 34%,#fff5 85%,#fff0);pointer-events:none;opacity:var(--shade,.35);z-index:3}
+.book .sheet .page-back{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;background:var(--paper)}
+.book .sheet .page-front{position:absolute;inset:0;backface-visibility:hidden;background:var(--paper)}
+.book .sheet .page-back img,.book .sheet .page-front img{width:100%;height:100%;object-fit:fill}
+.book .sheet.backward{transform-origin:right center}.book .sheet.forward{transform-origin:left center}
+.book .sheet .page-front,.book .sheet .page-back{display:grid;place-items:center;overflow:hidden}
+.book.dragging{touch-action:none;cursor:grabbing}.book.dragging .sheet{transition:none!important}
+@media(max-width:700px){.compact-header{padding:12px 8px 6px;gap:6px}.header-btn{height:41px;padding:0 10px;font-size:13px}.home-btn{width:42px}.chapter-picker{min-width:0;width:min(59vw,260px)}.chapter-menu{min-width:210px}.mode-btn{padding:0 10px}.mode-btn span{display:none}.main{padding:8px 4px 25px}.reader{grid-template-columns:23px minmax(0,1fr) 23px;gap:1px}.book{--page-w:min(100%,calc((100svh - 135px)*1480/2100),560px)}.book.spread{--page-w:min(100%,calc((100svh - 135px)*2960/2100),1120px)}}
+
+/* 상단 원형 디자인 복구: 양끝 아이콘, 가운데 3개 탭 */
+.compact-header{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;max-width:1120px;margin:auto;padding:16px 22px 10px;gap:12px}
+.compact-header .top-icon{width:42px;height:42px;border:0;background:transparent;padding:8px;color:var(--heading);display:grid;place-items:center}
+.compact-header .top-icon:last-child{justify-self:end}.header-chapters{display:flex;justify-content:center;gap:9px;min-width:0;flex-wrap:wrap}
+.chapter-tab{padding:10px 19px;min-height:44px;font:500 16px/1.35 var(--serif);background:transparent;color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.chapter-tab[aria-current=page]{border-color:var(--gold);background:var(--hover);color:var(--heading)}
+.book{box-shadow:0 13px 26px -12px #24190f55,0 4px 9px -7px #24190f3a!important}
+.book .sheet{box-shadow:0 7px 16px -7px #24190f55!important}
+.book .sheet::before{background:linear-gradient(90deg,#fff0 0%,#fff2 44%,#17120d30 100%)}
+.reader-bottom{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:12px;flex-wrap:wrap}.reader-bottom .counter{margin:0}
+.reading-switch{display:flex;border:1px solid var(--line);padding:2px;gap:2px}.reading-switch button{font-size:12px;padding:5px 12px;background:transparent;border:0;color:var(--muted)}.reading-switch button[aria-pressed=true]{background:var(--hover);color:var(--heading);box-shadow:inset 0 0 0 1px var(--gold)}
+.book.scroll-book{width:min(100%,690px);height:auto;aspect-ratio:auto;touch-action:pan-y;box-shadow:none!important;cursor:default;background:transparent}
+.scroll-book .stage{position:relative;display:flex;flex-direction:column;gap:0;overflow:visible;height:auto}.scroll-book .page{width:100%;height:auto;aspect-ratio:1480/2100;flex:none}.scroll-book .page img{object-fit:contain}.scroll-book .page::after{display:none}
+.reader:has(.scroll-book){grid-template-columns:minmax(0,1fr)}.reader:has(.scroll-book) .nav{display:none}
+@media(max-width:700px){.compact-header{grid-template-columns:28px minmax(0,1fr) 28px;gap:3px;padding:12px 5px 7px}.compact-header .top-icon{width:28px;height:36px;padding:4px}.compact-header .top-icon .icon{width:19px;height:19px}.header-chapters{gap:3px;flex-wrap:nowrap}.chapter-tab{font-size:clamp(9px,2.5vw,12px);padding:7px 5px;min-height:37px;white-space:normal;word-break:keep-all;flex:1}.reader-bottom{gap:12px}.book.scroll-book{width:100%}}
+
+/* Floating reader controls, constrained to the current comic width. */
+:root{--reader-bar-width:1120px;--top-bar-height:74px;--bottom-bar-height:65px}
+body{padding-top:var(--top-bar-height);padding-bottom:var(--bottom-bar-height)}
+body:has(.scroll-book){--reader-bar-width:690px}
+.floating-top,.floating-bottom{position:fixed;left:0;right:0;z-index:110;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.floating-top{top:0;border-bottom:1px solid var(--line)}
+.floating-bottom{bottom:0;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--line)}
+.compact-header{box-sizing:border-box;width:min(100%,var(--reader-bar-width));max-width:none;margin:0 auto;padding:12px 12px;grid-template-columns:40px minmax(0,1fr) 40px;gap:8px;background:transparent}
+.compact-header .top-icon{width:40px;height:40px}
+.header-chapters{gap:6px;flex-wrap:nowrap}
+.chapter-tab{min-width:0;flex:0 1 auto;padding:8px 12px;font-size:clamp(11px,1.4vw,15px);white-space:nowrap}
+.reader-bottom{box-sizing:border-box;width:min(100%,var(--reader-bar-width));min-height:58px;margin:0 auto;padding:9px 16px;justify-content:center;gap:20px}
+.main{padding-top:16px;padding-bottom:28px}
+.floating-controls{bottom:calc(76px + env(safe-area-inset-bottom))}
+@media(max-width:700px){
+ :root{--top-bar-height:65px;--bottom-bar-height:62px}
+ .compact-header{grid-template-columns:27px minmax(0,1fr) 27px;gap:3px;padding:10px 5px}
+ .compact-header .top-icon{width:27px;height:36px;padding:3px}
+ .header-chapters{gap:3px}
+ .chapter-tab{font-size:clamp(9px,2.35vw,12px);padding:6px 4px;min-height:36px;white-space:normal;line-height:1.25;flex:1}
+ .reader-bottom{min-height:54px;padding:8px 6px;gap:10px}
+ .reader-bottom .progress{width:65px}
+ .reading-switch button{padding:5px 8px}
+}
+
+/* 2026-12-30: compact title header, bottom list and single reading toggle */
+:root{--reader-bar-width:1240px;--top-bar-height:59px;--bottom-bar-height:58px}
+body:has(.scroll-book){--reader-bar-width:760px}
+.compact-header{grid-template-columns:42px minmax(0,1fr) 42px;min-height:57px;padding:7px 12px}
+.header-current{font:500 clamp(15px,1.6vw,20px)/1.4 var(--serif);color:var(--heading);text-align:center;letter-spacing:.045em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-chapters[hidden],.chapter-list-popup[hidden],.reading-switch[hidden]{display:none!important}
+.main{max-width:1620px;padding:4px 6px 10px}
+.reader{grid-template-columns:32px minmax(0,1fr) 32px;gap:3px}
+.book{--page-w:min(100%,calc((100svh - 125px)*1480/2100),690px)}
+.book.spread{--page-w:min(100%,calc((100svh - 125px)*2960/2100),1380px)}
+.book.scroll-book{width:min(100%,760px)}
+.reader-bottom{width:min(100%,var(--reader-bar-width));justify-content:space-between;padding:7px 14px;min-height:55px}
+.bottom-actions{display:flex;gap:7px;align-items:center;margin-left:auto}
+.bottom-icon{width:40px;height:40px;border:1px solid var(--line);background:transparent;color:var(--heading);display:grid;place-items:center;cursor:pointer}
+.bottom-icon:hover,.bottom-icon[aria-expanded=true]{border-color:var(--gold);background:var(--hover)}
+.bottom-icon .icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chapter-list-wrap{position:relative}
+.chapter-list-popup{position:absolute;right:0;bottom:calc(100% + 12px);width:min(300px,calc(100vw - 30px));padding:7px;background:var(--bg);border:1px solid var(--gold);box-shadow:0 12px 30px #0005;z-index:140}
+.chapter-list-popup button{display:block;width:100%;padding:12px 14px;text-align:left;background:transparent;color:var(--heading);border:1px solid transparent;font:500 15px var(--serif);cursor:pointer}
+.chapter-list-popup button:hover,.chapter-list-popup button[aria-current=page]{border-color:var(--gold);background:var(--hover)}
+.reader-bottom .counter{margin-right:auto}
+@media(max-width:700px){:root{--top-bar-height:55px;--bottom-bar-height:56px}.compact-header{grid-template-columns:36px minmax(0,1fr) 36px;min-height:54px;padding:6px 8px}.compact-header .top-icon{width:36px}.main{padding:3px 0 12px}.reader{grid-template-columns:14px minmax(0,1fr) 14px;gap:0}.reader .nav{padding:0}.book{--page-w:min(100%,calc((100svh - 115px)*1480/2100),650px)}.reader-bottom{padding:6px 10px}.bottom-icon{width:37px;height:37px}.book.scroll-book{width:100%}}
+
+/* Spacious floating bars and centered three-part bottom navigation */
+:root{--top-bar-height:82px;--bottom-bar-height:82px}
+.compact-header{min-height:80px;padding:15px 18px}
+.header-current{font-size:clamp(19px,2vw,25px);font-weight:500}
+.reader-bottom{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:80px;padding:14px 22px;gap:12px}
+.reader-bottom>.chapter-list-wrap{grid-column:1;justify-self:start}
+.reader-bottom>.counter{grid-column:2;justify-self:center;margin:0;gap:10px}
+.reader-bottom>#readingToggle{grid-column:3;justify-self:end}
+.bottom-icon{border:0!important;background:transparent!important;border-radius:50%;width:46px;height:46px}
+.bottom-icon:hover,.bottom-icon[aria-expanded=true]{background:var(--hover)!important}
+.bottom-icon .icon{width:23px;height:23px}
+.floating-controls{bottom:calc(98px + env(safe-area-inset-bottom))}
+@media(max-width:700px){:root{--top-bar-height:72px;--bottom-bar-height:76px}.compact-header{min-height:70px;padding:12px 12px}.header-current{font-size:clamp(17px,4.4vw,21px)}.reader-bottom{min-height:74px;padding:12px 15px;gap:7px}.reader-bottom .counter{gap:7px}.reader-bottom .progress{width:55px}.bottom-icon{width:42px;height:42px}.bottom-icon .icon{width:22px;height:22px}}
+/* Chapter picker floats above the bottom bar, independent of bar stacking/clipping */
+.chapter-list-popup{position:fixed!important;left:auto;right:auto;bottom:auto;top:auto;z-index:10000!important;min-width:240px;max-width:calc(100vw - 24px);max-height:min(60vh,420px);overflow-y:auto;background:var(--bg);box-shadow:0 12px 36px #0005}
+.chapter-list-popup button{width:100%;display:block!important;visibility:visible!important;opacity:1!important}
+
+/* Integrated expandable chapter tray: same width as the floating controls. */
+.chapter-list-popup{
+ position:fixed!important;box-sizing:border-box!important;
+ width:min(100%,var(--reader-bar-width))!important;
+ max-width:none!important;min-width:0!important;
+ left:50%!important;right:auto!important;top:auto!important;
+ bottom:calc(var(--bottom-bar-height) + env(safe-area-inset-bottom))!important;
+ transform:translateX(-50%)!important;
+ padding:0!important;margin:0!important;
+ background:var(--bg)!important;
+ border:0!important;border-top:1px solid var(--line)!important;
+ border-bottom:1px solid var(--line)!important;
+ box-shadow:none!important;border-radius:0!important;
+ max-height:min(60svh,420px)!important;overflow-y:auto!important;
+ z-index:109!important;
+}
+.chapter-list-popup button{
+ box-sizing:border-box;display:block;width:100%;min-height:55px;
+ padding:16px 24px!important;margin:0!important;
+ border:0!important;border-radius:0!important;
+ text-align:left;font:500 16px/1.5 var(--serif);
+ background:transparent;color:var(--heading);cursor:pointer;
+ transition:background-color .15s ease;
+}
+.chapter-list-popup button+button{border-top:1px solid var(--line)!important}
+.chapter-list-popup button:hover{background:var(--hover)!important}
+.chapter-list-popup button[aria-current="page"]{
+ background:var(--hover)!important;color:var(--heading)!important;
+ border-left:0!important;box-shadow:inset 4px 0 0 var(--gold)!important;
+}
+@media(max-width:700px){
+ .chapter-list-popup{width:100%!important;max-width:none!important}
+ .chapter-list-popup button{min-height:60px;padding:18px 20px!important;font-size:16px}
+}
+/* Full-row, high-contrast active volume (light and dark themes). */
+.chapter-list-popup button.is-selected,
+.chapter-list-popup button[aria-selected="true"]{
+ background:color-mix(in srgb,var(--gold) 22%,var(--bg))!important;
+ color:var(--heading)!important;
+ font-weight:700!important;
+ box-shadow:none!important;
+ border-left:0!important;
+}
+.chapter-list-popup button.is-selected:hover{background:color-mix(in srgb,var(--gold) 30%,var(--bg))!important}
+
+/* Selection is the only tinted row. Do not retain hover shading on a previous volume. */
+.chapter-list-popup button,
+.chapter-list-popup button:hover,
+.chapter-list-popup button:focus,
+.chapter-list-popup button:active,
+.chapter-list-popup button[aria-current="page"]:not(.is-selected){
+ background:transparent!important;
+ box-shadow:none!important;
+ border-left:0!important;
+ font-weight:500!important;
+}
+.chapter-list-popup button.is-selected,
+.chapter-list-popup button.is-selected:hover,
+.chapter-list-popup button.is-selected:focus,
+.chapter-list-popup button[aria-selected="true"]{
+ background:color-mix(in srgb,var(--gold) 22%,var(--bg))!important;
+ box-shadow:none!important;
+ border-left:0!important;
+ font-weight:700!important;
+}
+</style></head>
+<body>
+<header class="floating-top"><div class="compact-header"><a id="homeLink" class="top-icon" href="#" aria-label="홈페이지로" title="홈페이지로"><svg class="icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg></a><div class="header-current" id="currentComicTitle" aria-live="polite">2012년, 택군례</div><nav id="chapterMenu" class="header-chapters" aria-label="만화 선택" hidden></nav><button id="themeBtn" class="top-icon" aria-label="다크 모드 전환" title="모드 변경"><svg class="icon" id="themeIcon" viewBox="0 0 24 24"></svg></button></div></header>
+<main class="main"><nav id="chapterTabs" class="chapter-tabs" hidden></nav><section id="shelfView" hidden><div id="shelf" class="shelf"></div></section>
+<section id="readerView" aria-label="만화 열람"><div class="reader-head" hidden><h2 id="chapterTitle"></h2></div>
+<div class="reader"><button id="prev" class="nav" aria-label="이전 페이지"><svg class="icon" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button><div id="book" class="book" role="button" tabindex="0" aria-label="만화 페이지. 왼쪽을 누르면 이전, 오른쪽을 누르면 다음 페이지"><div id="stage" class="stage"></div></div><button id="next" class="nav" aria-label="다음 페이지"><svg class="icon" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button></div>
+<div class="floating-bottom"><div class="reader-bottom">
+<div class="chapter-list-wrap"><button id="chapterListToggle" class="bottom-icon" type="button" aria-label="만화 목록 열기" aria-expanded="false" title="만화 목록"><svg viewBox="0 0 24 24" class="icon"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><div id="chapterListPopup" class="chapter-list-popup" hidden></div></div>
+<div class="counter"><span id="counter" aria-live="polite"></span><div class="progress" aria-hidden="true"><span id="progress"></span></div></div>
+<button id="readingToggle" class="bottom-icon" type="button" aria-label="스크롤 모드로 전환" title="스크롤 모드로 전환"><svg id="readingIcon" viewBox="0 0 24 24" class="icon"><path d="M12 4v16M7 9l5-5 5 5M7 15l5 5 5-5"/></svg></button>
+<div class="reading-switch" hidden><button id="pageMode" type="button" aria-pressed="true">페이지</button><button id="scrollMode" type="button" aria-pressed="false">스크롤</button></div>
+</div></div><p class="hint" id="readingHint">책장 가장자리를 잡고 드래그하거나 화살표를 눌러 넘기세요.</p></section>
+<div class="editor-launch" id="editorLaunch"><button id="editToggle" aria-expanded="false">제작 설정</button></div>
+<section id="editor" class="editor" hidden>
+<h2>만화책 제작 설정</h2><div class="fields"><label class="field">홈페이지 파일명 또는 주소<input id="homeInput" type="text"></label><label class="field">뷰어 제목<input id="brandInput" type="text" maxlength="40"></label></div>
+<h3>권 관리</h3><label class="field">편집할 권<select id="editVolume"></select></label><div class="editor-actions"><button id="addVolume">+ 권 추가</button><button id="volumeUp">앞으로</button><button id="volumeDown">뒤로</button><button id="removeVolume">현재 권 삭제</button></div>
+<label class="field">권 제목 (열람 화면)<input id="volumeTitle" maxlength="40"></label>
+<div class="legacy-cover-fields" hidden><h3>표지</h3><div class="fields"><label class="field">상단 작품명<input id="coverSeries" maxlength="40"></label><label class="field">권수 표기<input id="coverLabel" maxlength="30"></label><label class="field">중앙 제목<input id="coverTitle" maxlength="50"></label><label class="field">부제 (선택)<input id="coverSubtitle" maxlength="80"></label></div>
+<div class="editor-actions"><button id="coverPreview">서가 미리보기</button><button id="previewPages">본문 미리보기</button></div></div>
+<h3>본문 페이지</h3><p>이미지 여러 장을 한 번에 추가할 수 있습니다. 파일명 순으로 정렬됩니다. 첫 이미지가 바로 1페이지입니다.</p>
+<div class="editor-actions"><button class="primary" id="add">이미지 추가</button><button id="replaceAll">본문 전체 교체</button></div><input type="file" id="files" accept="image/png,image/webp,image/jpeg" multiple hidden><input type="file" id="oneFile" accept="image/png,image/webp,image/jpeg" hidden><ol class="page-list" id="list"></ol>
+<h3>저장</h3><p>수정한 내용은 HTML을 저장해야 유지됩니다. 공개용에는 편집 기능이 표시되지 않습니다.</p><div class="editor-actions"><button class="primary" id="saveEdit">편집본 HTML 저장</button><button id="saveRead">공개용 HTML 저장</button></div><div id="status" class="status" role="status"></div>
+</section>
+</main>
+
+<template id="frameTemplate"><div class="frame" aria-hidden="true">
+<svg class="corner tl" viewBox="0 0 38 38"><path d="M12 0V18H18V12H0" fill="none" stroke="currentColor" stroke-width="1"></path></svg>
+<svg class="corner tr" viewBox="0 0 38 38"><path d="M12 0V18H18V12H0" fill="none" stroke="currentColor" stroke-width="1"></path></svg>
+<svg class="corner bl" viewBox="0 0 38 38"><path d="M12 0V18H18V12H0" fill="none" stroke="currentColor" stroke-width="1"></path></svg>
+<svg class="corner br" viewBox="0 0 38 38"><path d="M12 0V18H18V12H0" fill="none" stroke="currentColor" stroke-width="1"></path></svg>
+</div></template>
+<script id="book-data" type="application/json">{"readOnly":true,"volumes":[{"title":"2012년, 택군례","color":"#884638","pages":[{"name":"도입부 01","placeholder":true},{"name":"도입부 02","placeholder":true}],"cover":{"series":"同心結","label":"제1권","title":"택군례","subtitle":"","src":"","name":"1권 표지"}},{"title":"2027년, 신년하례식","color":"#436773","pages":[{"name":"도입부 01","placeholder":true},{"name":"도입부 02","placeholder":true}],"cover":{"series":"同心結","label":"제2권","title":"신년하례식","subtitle":"","src":"","name":"2권 표지"}},{"title":"어느 날의 기록","color":"#8b785e","pages":[],"cover":{"series":"同心結","label":"","title":"어느 날의 기록","subtitle":"","src":"","name":""}}],"home":"index.html","brand":"同心結"}</script>
+<script>
+(()=>{
+'use strict';
+const data=JSON.parse(document.getElementById('book-data').textContent),$=id=>document.getElementById(id),mq=matchMedia('(min-width:701px)'); 
+let readingMode='page';let v=0,indices=data.volumes.map(()=>0),reading=true,busy=false,token=0,importMode='add',replacement=null,touch=null,swipeAt=0;
+const current=()=>data.volumes[v],pages=()=>current().pages,index=()=>indices[v],desktop=()=>mq.matches;
+const normalize=()=>{let i=Math.max(0,Math.min(index(),pages().length-1));indices[v]=desktop()&&i>=0?i-i%2:i};
+function element(tag,cls,str){const n=document.createElement(tag);n.className=cls;if(str!==undefined)n.textContent=str;return n}
+function coverFor(vol){const c=vol.cover;const root=element('div','cover-design');root.append($('frameTemplate').content.cloneNode(true));if(c.series)root.append(element('div','cover-series',c.series));if(c.label)root.append(element('p','cover-label',c.label));root.append(element('div','cover-title',c.title||vol.title));if(c.subtitle){root.append(element('div','cover-rule'),element('p','cover-subtitle',c.subtitle))}return root}
+function nodeFor(i){const p=pages()[i];
+ if(!p){if(!pages().length&&i===0){const empty=element('div','placeholder');empty.append(element('p','','아직 등록된 페이지가 없습니다.'));return empty}return element('div','blank-page')}
+ if(p.src){const img=new Image();img.src=p.src;img.alt=p.name||('페이지 '+(i+1));return img}
+ const root=element('div','placeholder');root.append(element('div','number',String(i+1).padStart(2,'0')),element('p','',p.name||'이미지 자리'));return root;
+}
+function updateShelf(){const shelf=$('shelf');shelf.replaceChildren();data.volumes.forEach((vol,j)=>{const b=element('button','shelf-book');b.type='button';b.setAttribute('aria-label',vol.title+' 읽기');b.append(coverFor(vol));b.onclick=()=>openVolume(j);shelf.append(b)})}
+function syncChapterSelection(){
+ const popup=$('chapterListPopup');
+ $('currentComicTitle').textContent=current().title;
+ popup.querySelectorAll('button[data-volume-index]').forEach(b=>{
+   const selected=Number(b.dataset.volumeIndex)===v;
+   b.classList.toggle('is-selected',selected);
+   b.setAttribute('aria-selected',String(selected));
+   b.setAttribute('aria-current',selected?'page':'false');
+ });
+}
+function updateTabs(){
+ const popup=$('chapterListPopup');
+ const buttons=[...popup.querySelectorAll('button[data-volume-index]')];
+ const rebuild=buttons.length!==data.volumes.length||buttons.some((b,j)=>b.textContent!==data.volumes[j].title);
+ if(rebuild){
+   popup.replaceChildren();
+   data.volumes.forEach((vol,j)=>{
+     const b=element('button','chapter-tab',vol.title);
+     b.type='button';b.dataset.volumeIndex=String(j);
+     b.onclick=()=>{
+       // Update the highlighted row immediately, even while the list remains open.
+       v=j;syncChapterSelection();openVolume(j);
+     };
+     popup.append(b);
+   });
+ }
+ syncChapterSelection();
+}
+function updateMeta(){$('currentComicTitle').textContent=current().title;$('brand').textContent=data.brand||'同心結';document.title=(data.brand||'同心結')+' — 프롤로그';$('homeLink').setAttribute('href',data.home||'궁정로맨스_홈페이지 (4).html');$('chapterTitle').textContent=current().title}
+function updateControls(){const scroll=readingMode==='scroll';$('prev').hidden=scroll;$('next').hidden=scroll;$('counter').parentElement.hidden=scroll;const n=pages().length,i=index(),end=Math.min(n,i+(desktop()?2:1));$('counter').textContent=n?(i+1===end?String(end):(i+1)+'–'+end)+' / '+n:'0 / 0';$('progress').style.width=(n?end/n*100:0)+'%';$('prev').disabled=i<=0||busy;$('next').disabled=!n||end>=n||busy}
+function openVolume(j){v=j;indices[v]=0;reading=true;render();window.scrollTo(0,0)}
+function showShelf(focus=false){reading=false;render();window.scrollTo(0,0);if(focus)$('shelf').children[v]?.focus({preventScroll:true})}
+
+function stageRender(){const i=index(),spread=desktop()&&pages().length>0,book=$('book'),stage=$('stage');book.classList.toggle('spread',spread);stage.classList.remove('arrive');stage.replaceChildren();if(readingMode==='scroll'){book.classList.remove('spread');book.classList.add('scroll-book');pages().forEach((p,j)=>{const page=element('div','page');page.append(nodeFor(j));stage.append(page)});return}book.classList.remove('scroll-book');for(const j of (spread?[i,i+1]:[i])){const page=element('div','page');page.append(nodeFor(j));stage.append(page)}}
+function refreshReader(){token++;busy=false;drag=null;$('book').classList.remove('dragging');$('book').querySelectorAll('.sheet').forEach(n=>n.remove());normalize();stageRender();updateControls();updateMeta()}
+function render(){reading=true;$('shelfView').hidden=true;$('readerView').hidden=false;refreshReader();updateTabs();renderEditor()}
+let drag=null,suppressClick=0;
+function canTurn(delta){if(readingMode==='scroll')return false;const target=index()+delta*(desktop()?2:1);return reading&&!busy&&target>=0&&target<pages().length}
+function buildSheet(delta){const book=$('book'),spread=desktop(),from=index(),step=spread?2:1,target=from+delta*step;
+ const sheet=element('div','sheet '+(delta>0?'forward':'backward'));const front=element('div','page-front'),back=element('div','page-back');
+ // Forward: right leaf turns left; backward: left leaf opens to right.
+ const frontIdx=delta>0?(spread?from+1:from):(spread?from:from);
+ const backIdx=delta>0?(spread?target:target):(spread?Math.min(target+1,pages().length-1):target);
+ front.append(nodeFor(frontIdx));back.append(nodeFor(backIdx));sheet.append(front,back);
+ if(spread){sheet.style.left=delta>0?'50%':'0';sheet.style.width='50%'}else{sheet.style.left='0';sheet.style.width='100%'}
+ book.append(sheet);return sheet;
+}
+function drawSheet(sheet,delta,progress){const p=Math.max(0,Math.min(1,progress));const angle=delta>0?-178*p:178*p;sheet.style.transform=`rotateY(${angle}deg) skewY(${Math.sin(p*Math.PI)*.9}deg) scaleX(${1-.035*Math.sin(p*Math.PI)})`;sheet.style.setProperty('--shade',String(.18+.7*Math.sin(p*Math.PI)))}
+function finishTurn(delta,commit,sheet,from){const id=++token;busy=true;const start=Number(sheet.dataset.progress||0),end=commit?1:0,duration=Math.max(150,Math.abs(end-start)*530);const t0=performance.now();
+ function frame(t){if(id!==token)return;const x=Math.min(1,(t-t0)/duration),ease=1-Math.pow(1-x,3),p=start+(end-start)*ease;drawSheet(sheet,delta,p);if(x<1){requestAnimationFrame(frame)}else{if(commit)indices[v]=from+delta*(desktop()?2:1);sheet.remove();busy=false;stageRender();updateControls();updateMeta()}}requestAnimationFrame(frame)
+}
+function turn(delta){if(!canTurn(delta))return;const from=index(),sheet=buildSheet(delta);const target=from+delta*(desktop()?2:1);indices[v]=target;stageRender();indices[v]=from;sheet.dataset.progress='0';drawSheet(sheet,delta,0);finishTurn(delta,true,sheet,from);updateControls()}
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);mq.addEventListener('change',render);
+const book=$('book');
+book.addEventListener('pointerdown',e=>{if(readingMode==='scroll'||busy||e.button!==0)return;const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,spread=desktop(),delta=x<.5?-1:1;
+ // Edges only; on single page the right edge advances, left edge goes back.
+ const edge=spread?(delta>0?x>.78:x<.22):(delta>0?x>.72:x<.28);
+ if(!edge||!canTurn(delta))return;const from=index(),sheet=buildSheet(delta);const target=from+delta*(spread?2:1);indices[v]=target;stageRender();indices[v]=from;drag={id:e.pointerId,delta,from,x:e.clientX,progress:0,sheet,moved:false};drawSheet(sheet,delta,0);book.classList.add('dragging');try{book.setPointerCapture(e.pointerId)}catch{};e.preventDefault()});
+book.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const r=book.getBoundingClientRect(),leaf=r.width/(desktop()?2:1),dx=e.clientX-drag.x,p=Math.max(0,Math.min(1,(drag.delta>0?-dx:dx)/leaf));drag.progress=p;drag.moved=drag.moved||Math.abs(dx)>7;drag.sheet.dataset.progress=String(p);drawSheet(drag.sheet,drag.delta,p);e.preventDefault()});
+function endDrag(e,cancel=false){if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;book.classList.remove('dragging');suppressClick=Date.now()+400;const commit=!cancel&&(d.progress>.42||(!d.moved&&d.progress===0));finishTurn(d.delta,commit,d.sheet,d.from);e.preventDefault()}
+book.addEventListener('pointerup',e=>endDrag(e));book.addEventListener('pointercancel',e=>endDrag(e,true));
+book.addEventListener('click',e=>{if(readingMode==='scroll'||Date.now()<suppressClick||drag)return;const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;turn(x<.5?-1:1)});
+document.addEventListener('keydown',e=>{if(!reading||readingMode==='scroll'||e.target.closest('input,textarea,select,button,a'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}else if(e.target===$('book')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();turn(1)}});
+function closeChapterList(){$('chapterListPopup').hidden=true;$('chapterListToggle').setAttribute('aria-expanded','false')}
+$('chapterListToggle').onclick=()=>{
+ const popup=$('chapterListPopup'),opening=popup.hidden;
+ if(opening){
+   // Refresh the active selection every time the tray opens.
+   updateTabs();
+   popup.hidden=false;
+ }else{popup.hidden=true}
+ $('chapterListToggle').setAttribute('aria-expanded',String(opening));
+};
+document.body.appendChild($('chapterListPopup'));
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#chapterListToggle')&&!e.target.closest('#chapterListPopup'))closeChapterList()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeChapterList()});
+$('readingToggle').onclick=()=>setReadingMode(readingMode==='page'?'scroll':'page');
+$('pageMode').onclick=()=>setReadingMode('page');$('scrollMode').onclick=()=>setReadingMode('scroll');function setReadingMode(mode){readingMode=mode;const scroll=mode==='scroll';$('readingIcon').innerHTML=scroll?'<path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5"/>':'<path d="M12 4v16M7 9l5-5 5 5M7 15l5 5 5-5"/>';$('readingToggle').setAttribute('aria-label',scroll?'페이지 모드로 전환':'스크롤 모드로 전환');$('readingToggle').title=scroll?'페이지 모드로 전환':'스크롤 모드로 전환';$('pageMode').setAttribute('aria-pressed',String(!scroll));$('scrollMode').setAttribute('aria-pressed',String(scroll));$('book').setAttribute('role',scroll?'region':'button');$('book').tabIndex=scroll?-1:0;$('readingHint').textContent=scroll?'아래로 스크롤하여 연속으로 읽으세요.':'책장 가장자리를 잡고 드래그하거나 화살표를 눌러 넘기세요.';render();}
+function theme(){const dark=document.documentElement.dataset.theme==='dark';$('themeIcon').innerHTML=dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>':'<path d="M20.7 13.3A9 9 0 0 1 10.7 3.3 9 9 0 1 0 20.7 13.3Z"/>';$('themeBtn').setAttribute('aria-label',dark?'라이트 모드 전환':'다크 모드 전환');$('themeBtn').title=dark?'라이트 모드':'다크 모드'}
+$('themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('royal-guide-theme',t)}catch{}theme()};
+function status(msg){$('status').textContent=msg}
+const fieldMap={coverSeries:'series',coverLabel:'label',coverTitle:'title',coverSubtitle:'subtitle'};
+function renderEditor(){if(data.readOnly||$('editor').hidden)return;$('homeInput').value=data.home;$('brandInput').value=data.brand;$('editVolume').replaceChildren();data.volumes.forEach((vol,j)=>{const opt=element('option','',(j+1)+'권 · '+vol.title);opt.value=String(j);$('editVolume').append(opt)});$('editVolume').value=String(v);$('volumeTitle').value=current().title;Object.entries(fieldMap).forEach(([id,key])=>{$(id).value=current().cover[key]||''});$('removeVolume').disabled=data.volumes.length<=1;$('volumeUp').disabled=v===0;$('volumeDown').disabled=v===data.volumes.length-1;
+ const list=$('list');list.replaceChildren();pages().forEach((p,i)=>{const li=element('li',''),thumb=element('div','thumb'),name=element('span','pname',(i+1)+'. '+p.name);if(p.src){const img=new Image();img.src=p.src;img.alt='';thumb.append(img)}else thumb.textContent='임시';li.append(thumb,name);const act=(txt,desc,fn,disabled=false)=>{const b=element('button','',txt);b.setAttribute('aria-label',(i+1)+'페이지 '+desc);b.disabled=disabled;b.onclick=fn;li.append(b)};act('↑','위로',()=>{[pages()[i-1],pages()[i]]=[pages()[i],pages()[i-1]];indices[v]=i-1;render()},i===0);act('↓','아래로',()=>{[pages()[i+1],pages()[i]]=[pages()[i],pages()[i+1]];indices[v]=i+1;render()},i===pages().length-1);act('교체','이미지 교체',()=>{replacement={volume:current(),i};$('oneFile').click()});act('삭제','삭제',()=>{pages().splice(i,1);render()});list.append(li)})}
+$('editToggle').onclick=()=>{const open=$('editor').hidden;$('editor').hidden=!open;$('editToggle').setAttribute('aria-expanded',String(open));$('editToggle').textContent=open?'설정 닫기':'제작 설정';if(open)renderEditor()};
+$('homeInput').oninput=()=>{data.home=$('homeInput').value;updateMeta()};$('brandInput').oninput=()=>{data.brand=$('brandInput').value;updateMeta()};$('editVolume').onchange=()=>{v=Number($('editVolume').value);render()};$('volumeTitle').oninput=()=>{current().title=$('volumeTitle').value;updateMeta();updateShelf();$('editVolume').children[v].textContent=(v+1)+'권 · '+current().title};Object.entries(fieldMap).forEach(([id,key])=>{$(id).oninput=()=>{current().cover[key]=$(id).value;updateShelf()}});
+$('coverPreview').onclick=()=>openVolume(v);$('previewPages').onclick=()=>openVolume(v);
+$('addVolume').onclick=()=>{const n=data.volumes.length+1,title='새 이야기';data.volumes.push({title,cover:{series:'同心結',label:'제'+n+'권',title,subtitle:'',src:'',name:''},pages:[]});indices.push(0);v=n-1;reading=true;render();status(n+'권을 추가했습니다.')};
+function moveVolume(delta){const j=v+delta;if(j<0||j>=data.volumes.length)return;[data.volumes[v],data.volumes[j]]=[data.volumes[j],data.volumes[v]];[indices[v],indices[j]]=[indices[j],indices[v]];v=j;render()}
+$('volumeUp').onclick=()=>moveVolume(-1);$('volumeDown').onclick=()=>moveVolume(1);$('removeVolume').onclick=()=>{if(data.volumes.length<2||!confirm('현재 권과 그 안의 모든 이미지를 삭제할까요?'))return;data.volumes.splice(v,1);indices.splice(v,1);v=Math.min(v,data.volumes.length-1);render();status('권을 삭제했습니다.')};
+function readImage(file){return new Promise((res,rej)=>{if(!/\.(png|jpe?g|webp)$/i.test(file.name)&&!/^image\/(png|jpeg|webp)$/.test(file.type)){rej(new Error('PNG, JPG, WEBP 이미지 파일을 선택해 주세요.'));return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>res({name:file.name,src:reader.result});img.onerror=()=>rej(new Error(file.name+' 파일을 읽을 수 없습니다.'));img.src=reader.result};reader.onerror=()=>rej(new Error('파일 읽기 실패'));reader.readAsDataURL(file)})}
+$('add').onclick=()=>{importMode='add';$('files').click()};$('replaceAll').onclick=()=>{if(pages().some(p=>p.src)&&!confirm('현재 권의 본문을 모두 교체할까요? 표지는 유지됩니다.'))return;importMode='replace';$('files').click()};
+$('files').onchange=async e=>{const files=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true}));e.target.value='';if(!files.length)return;const target=current(),mode=importMode;status('이미지를 불러오는 중…');try{const added=[];for(const f of files)added.push(await readImage(f));const j=data.volumes.indexOf(target);if(j<0)return;const old=target.pages,replace=mode==='replace'||old.every(x=>x.placeholder);target.pages=replace?added:old.concat(added);indices[j]=replace?0:old.length;render();status((j+1)+'권에 '+added.length+'장 추가했습니다. HTML을 저장해 주세요.')}catch(err){status(err.message)}};
+$('oneFile').onchange=async e=>{const f=e.target.files[0],target=replacement;e.target.value='';replacement=null;if(!f||!target)return;try{const img=await readImage(f),j=data.volumes.indexOf(target.volume);if(j<0||!target.volume.pages[target.i])throw new Error('교체할 페이지를 찾을 수 없습니다.');target.volume.pages[target.i]=img;indices[j]=target.i;render();status('페이지를 교체했습니다.')}catch(err){status(err.message)}};
+function exportHtml(readOnly){const copy=document.documentElement.cloneNode(true),by=id=>copy.querySelector('#'+id);by('book-data').textContent=JSON.stringify({...data,readOnly}).replace(/</g,'\\u003c');by('stage').replaceChildren();by('stage').className='stage';by('book').className='book';copy.querySelectorAll('.sheet').forEach(x=>x.remove());by('book').classList.remove('dragging');by('shelf').replaceChildren();by('shelfView').hidden=true;by('readerView').hidden=false;by('chapterTabs').replaceChildren();by('chapterMenu').replaceChildren();by('chapterListPopup').replaceChildren();by('chapterListPopup').hidden=true;by('chapterListToggle').setAttribute('aria-expanded','false');by('editVolume').replaceChildren();by('list').replaceChildren();by('editor').hidden=true;by('status').textContent='';by('editToggle').textContent='제작 설정';by('editToggle').setAttribute('aria-expanded','false');by('editorLaunch').hidden=readOnly;by('counter').textContent='';by('progress').style.width='0%';const blob=new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=readOnly?'궁정만화_뷰어.html':'동심결_만화책_편집본.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);status('모든 권과 이미지가 포함된 HTML 저장 파일을 만들었습니다.')}
+$('saveEdit').onclick=()=>exportHtml(false);$('saveRead').onclick=()=>exportHtml(true);
+if(data.readOnly){$('editorLaunch').hidden=true;$('editor').hidden=true}
+// GitHub Pages: books.json is generated automatically on every push.
+async function loadRepositoryBooks(){
+ try{
+  const response=await fetch('./books.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const manifest=await response.json();
+  if(!Array.isArray(manifest.volumes))throw new Error('올바르지 않은 목록 형식');
+  const names={'001':'2012년, 택군례','002':'2027년, 신년하례식','003':'어느 날의 기록'};
+  data.volumes=manifest.volumes.map((volume,j)=>({
+   title:names[volume.id]||volume.title||('제'+(j+1)+'권'),
+   color:['#884638','#436773','#8b785e'][j%3],
+   cover:{series:'同心結',label:'',title:names[volume.id]||volume.title||'',subtitle:'',src:'',name:''},
+   pages:(volume.pages||[]).map((path,i)=>({name:(i+1)+'페이지',src:path}))
+  }));
+  if(!data.volumes.length)throw new Error('권 정보가 없습니다');
+  indices=data.volumes.map(()=>0);v=0;render();
+ }catch(err){
+  $('stage').replaceChildren();
+  const note=element('div','placeholder');
+  note.style.cssText='padding:40px 20px;text-align:center;line-height:1.9';
+  note.textContent='만화 페이지 목록을 불러오지 못했습니다. GitHub Pages에서 열고 books.json 생성 여부를 확인해 주세요. ('+err.message+')';
+  $('stage').append(note);
+  console.error('Comic manifest load failed:',err);
+ }
+}
+theme();render();loadRepositoryBooks();
+})();
+</script></body></html>
