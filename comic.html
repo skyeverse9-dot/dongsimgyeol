@@ -545,7 +545,12 @@ async function loadRepositoryBooks(){
   if(!volumes.length)throw new Error('권 정보가 없습니다.');
   if(volumes.every(vol=>!vol.pages.length))throw new Error('세 권 모두 이미지 목록이 비어 있습니다.');
   data.volumes=volumes;
-  indices=data.volumes.map(()=>0);v=0;
+  // Select the initial volume by its repository ID, e.g. ?book=002.
+  // Missing or unknown IDs fall back to the first volume.
+  const requestedBook=new URLSearchParams(window.location.search).get('book');
+  const requestedIndex=manifest.volumes.findIndex(volume=>String(volume.id)===requestedBook);
+  indices=data.volumes.map(()=>0);
+  v=requestedIndex>=0?requestedIndex:0;
   render();
   // Report missing image URLs visibly rather than silently leaving blank pages.
   const first=data.volumes.find(vol=>vol.pages.length)?.pages[0];
