@@ -10,9 +10,9 @@ const fonts={gowun:'"Gowun Batang","Noto Serif TC","AppleMyungjo","Noto Serif CJ
 function applyAppearance(){document.documentElement.style.setProperty('--serif',fonts[cfg.font]||fonts.gowun);setCoverRatio();$('cover-stage').style.setProperty('--cover-fit',cfg.coverFit||'cover');$('cover-stage').style.setProperty('--cover-position',(cfg.coverPosition??35)+'% center')}
 
 const groups=[
-{title:'세계관',items:[['world','배경 설정','landmark'],['characters','메인 캐릭터','users'],['persona','유저 프로필','user'],['royal','NPC','contact']]},
-{title:'플레이 가이드',items:[['growth','성장과 스탯','chart'],['endings','엔딩 도감','end'],['palace','공간과 행사','map'],['album','사진첩','images'],['commands','단축어','command'],['faq','FAQ','help']]}];
-const all=groups.flatMap(g=>g.items);
+{title:'세계관',items:[['world','배경 설정','landmark'],['characters','캐릭터','users'],['palace','공간과 행사','map']]},
+{title:'플레이 가이드',items:[['persona','유저 프로필','user'],['royal','NPC','contact'],['growth','스탯','chart'],['endings','엔딩 도감','end'],['album','사진첩','images'],['commands','단축어','command']]}];
+const all=[...groups.flatMap(g=>g.items),['faq','FAQ','help']];
 let idx=0,replaceImages=false,touchStart=null;
 function profileCardIcon(name){
  const paths={
@@ -32,7 +32,38 @@ function safeLink(s){s=String(s||'').trim();if(!s)return '';if(/^(https?:\/\/)/i
 function linkFor(k){return k==='prologue' ? (safeLink(cfg.links[k])||'comic.html') : ({growth:'stat',royal:'npc'}[k]||k)+'.html#'+k}
 function updateTheme(){const d=document.documentElement.dataset.theme==='dark';$('theme-icon').setAttribute('href',d?'#i-moon':'#i-sun');$('theme-btn').setAttribute('aria-label',d?'라이트 모드 전환':'다크 모드 전환');$('theme-label').textContent=d?'다크 모드':'라이트 모드';$('theme-btn').title=$('theme-btn').getAttribute('aria-label')}
 $('theme-btn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('royal-guide-theme',t)}catch{}updateTheme()};
-function renderHome(){document.title=(cfg.title||'작품 가이드')+' — 가이드북';setInlineText($('genre'),cfg.genre);$('genre').hidden=!cfg.genre.trim();setInlineText($('title'),cfg.title||'작품 제목');setInlineText($('subtitle'),cfg.subtitle);$('subtitle').hidden=!cfg.subtitle.trim();$('story-link').href=linkFor('prologue');$('menus').replaceChildren();for(const group of groups){const section=document.createElement('section');section.className='menu-section';const head=document.createElement('h2');head.className='section-title';setInlineText(head,group.title);const grid=document.createElement('div');grid.className='menu-grid';for(const [id,label,symbol] of group.items){const a=document.createElement('a');a.className='menu-link';a.href=linkFor(id);a.innerHTML=icon(symbol)+'<span></span>'+icon('right','arrow-small');a.querySelector('span').textContent=label;grid.append(a)}section.append(head,grid);$('menus').append(section)}renderCover();applyAppearance();$('footer').hidden=!cfg.editable||editorIsOpen()}
+function renderHome(){
+ document.title=(cfg.title||'작품 가이드')+' — 가이드북';
+ setInlineText($('genre'),cfg.genre);$('genre').hidden=!cfg.genre.trim();
+ setInlineText($('title'),cfg.title||'작품 제목');setInlineText($('subtitle'),cfg.subtitle);$('subtitle').hidden=!cfg.subtitle.trim();
+ $('story-link').href=linkFor('prologue');$('menus').replaceChildren();
+ const descriptions={world:'작품을 이해하는 데 필요한 핵심 설정',characters:'이야기의 중심에 선 인물들',palace:'궁궐과 계절별 행사',persona:'나만의 적통으로 시작하기',royal:'플레이에서 만나는 인물들',growth:'성장과 관계의 변화',endings:'엔딩과 수집 도감',album:'일러스트와 표정 모음',commands:'명령어와 편의 기능'};
+ groups.forEach((group,gi)=>{
+  const section=document.createElement('section');section.className='menu-section '+(gi?'guide-section':'world-section');
+  const head=document.createElement('div');head.className='home-section-heading';
+  const title=document.createElement('h2');title.className='section-title';title.textContent='❖ '+group.title;
+  const sub=document.createElement('p');sub.className='home-section-caption';sub.textContent=gi?'플레이 중 궁금한 게 생겼을 때':'플레이 전 읽으면 좋은 것들';
+  head.append(title,sub);section.append(head);
+  if(!gi){
+   const notice=document.createElement('p');notice.className='home-reading-notice';notice.innerHTML='<strong>배경만 읽고 시작하셔도 충분합니다.</strong><span>나머지 이야기는 궁금해질 때 천천히 둘러보세요.</span>';section.append(notice);
+  }
+  const grid=document.createElement('div');grid.className=gi?'home-guide-track':'home-world-grid';
+  group.items.forEach(([id,label,symbol],i)=>{
+   const a=document.createElement('a');a.className='home-tile home-tile-'+id+(gi?' guide-tile':' world-tile');a.href=linkFor(id);
+   const art=document.createElement('span');art.className='home-tile-art';art.setAttribute('aria-hidden','true');art.innerHTML=icon(symbol);
+   const body=document.createElement('span');body.className='home-tile-body';
+   const name=document.createElement('strong');name.textContent=label;
+   const desc=document.createElement('small');desc.textContent=descriptions[id]||'';
+   body.append(name,desc);
+   if(id==='world'){const tag=document.createElement('em');tag.className='home-tile-tag';tag.textContent='먼저 읽기';body.prepend(tag)}
+   a.append(art,body);a.insertAdjacentHTML('beforeend',icon('right','home-tile-arrow'));grid.append(a);
+  });
+  section.append(grid);
+  if(gi){const hint=document.createElement('p');hint.className='home-scroll-hint';hint.textContent='옆으로 넘겨 더 보기  →';section.append(hint)}
+  $('menus').append(section);
+ });
+ renderCover();applyAppearance();$('footer').hidden=!cfg.editable||editorIsOpen();
+}
 function renderCover(){const n=cfg.covers.length;idx=n?Math.max(0,Math.min(idx,n-1)):0;const im=$('cover-img');$('cover').classList.toggle('has-cover',!!n);im.hidden=!n;$('empty-cover').hidden=!!n;if(n){im.src=cfg.covers[idx].src;im.alt=cfg.covers[idx].alt||'작품 커버 이미지 '+(idx+1)}else{im.removeAttribute('src');$('cover-stage').style.setProperty('--cover-ratio','4/3')}$('cover-prev').hidden=$('cover-next').hidden=$('cover-dots').hidden=n<2;$('cover-dots').replaceChildren();if(n>1)for(let i=0;i<n;i++){const b=document.createElement('button');b.type='button';b.className='dot';b.setAttribute('aria-label',(i+1)+'번째 이미지');b.setAttribute('aria-current',String(i===idx));b.onclick=()=>{idx=i;renderCover()};$('cover-dots').append(b)}setCoverRatio()}
 function setCoverRatio(){let r=cfg.coverRatio||'4/5';if(r==='original'){const c=cfg.covers[0];r=c&&c.width&&c.height?c.width+'/'+c.height:idx===0&&$('cover-img').naturalWidth?$('cover-img').naturalWidth+'/'+$('cover-img').naturalHeight:'4/5'}const [w,h]=r.split('/').map(Number);if(!$('cover-stage').classList.contains('dynamic-art-cover'))$('cover-stage').style.setProperty('--cover-ratio',r);$('cover').style.setProperty('--cover-max',Math.min(680,720*w/h)+'px')}
 $('cover-img').onload=setCoverRatio;
