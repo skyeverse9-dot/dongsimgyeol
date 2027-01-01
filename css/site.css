@@ -2227,3 +2227,36 @@ body[data-page="home"] .home-tile-arrow{display:none!important}
   filter:drop-shadow(0 0 3px rgba(255,252,244,.78)) drop-shadow(0 0 10px rgba(255,252,244,.35))!important;
   text-shadow:none!important;
 }
+
+/* Cover motto: one line on desktop, two on mobile, close to calligraphy. */
+#home #cover .hero-head .subtitle{
+  top:13.1%!important;
+  font-size:0!important; /* Hide the old comma-bearing text without changing HTML. */
+  line-height:1.35!important;
+  white-space:nowrap!important;
+  max-width:95%!important;
+}
+#home #cover .hero-head .subtitle::after{
+  content:"무엇으로 맺으랴 그대 나"!important;
+  display:block!important;
+  font-family:var(--serif)!important;
+  font-size:clamp(18px,1.65vw,24px)!important;
+  font-weight:600!important;
+  letter-spacing:.04em!important;
+  line-height:1.35!important;
+  white-space:pre-line!important;
+  color:#f1e8d8!important;
+  text-shadow:0 1px 3px rgba(13,20,31,.55)!important;
+}
+:root[data-theme="light"] #home #cover .hero-head .subtitle::after{
+  color:#775039!important;
+  text-shadow:0 1px 2px rgba(255,252,244,.25)!important;
+}
+@media(max-width:700px){
+  #home #cover .hero-head .subtitle{top:11.1%!important;white-space:normal!important;}
+  #home #cover .hero-head .subtitle::after{
+    content:"무엇으로 맺으랴\A그대 나"!important;
+    font-size:clamp(14px,3.1vw,19px)!important;
+    line-height:1.35!important;
+  }
+}
