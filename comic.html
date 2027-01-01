@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark">
 <title>同心結 — 프롤로그</title>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('dongsimgyeol-theme')||localStorage.getItem('royal-guide-theme')||'dark'}catch(e){}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('royal-guide-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Nanum+Myeongjo:wght@400;700&amp;family=Noto+Serif+TC:wght@400;500&amp;family=Song+Myung&amp;family=Hahmlet:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -299,12 +299,7 @@ body:not(.page-reading) .floating-bottom{position:fixed}
  .compact-header,.reader-bottom{width:min(100%,var(--comic-actual-width,100vw))!important}
  .chapter-list-popup{width:min(100%,var(--comic-actual-width,100vw))!important}
 }
-/* Restore the comic viewer theme switch as a floating control. */
-#themeBtn{display:grid!important;position:fixed!important;right:18px!important;bottom:calc(100px + env(safe-area-inset-bottom))!important;top:auto!important;left:auto!important;z-index:80!important;width:40px;height:40px;padding:0;place-items:center;border-radius:50%;background:rgba(82,63,45,.94)!important;color:#f5f3eb!important;border:0!important;box-shadow:0 2px 10px #0002!important}
-:root[data-theme=dark] #themeBtn{background:rgba(239,230,215,.94)!important;color:#4d3a27!important}
-#themeBtn .icon{width:20px;height:20px}
-.mode-btn{display:none!important}
-@media(max-width:700px){#themeBtn{right:12px!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;width:38px;height:38px}}
+#themeBtn{display:grid!important;place-items:center;flex:none;cursor:pointer} .mode-btn{display:none!important}
 </style></head>
 <body>
 <header class="floating-top"><div class="compact-header"><a id="homeLink" class="top-icon" href="#" aria-label="홈페이지로" title="홈페이지로"><svg class="icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg></a><div class="header-current" id="currentComicTitle" aria-live="polite">2012년, 택군례</div><nav id="chapterMenu" class="header-chapters" aria-label="만화 선택" hidden></nav><button id="themeBtn" class="top-icon" aria-label="다크 모드 전환" title="모드 변경"><svg class="icon" id="themeIcon" viewBox="0 0 24 24"></svg></button></div></header>
@@ -479,13 +474,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeChapterList()})
 $('readingToggle').onclick=()=>setReadingMode(readingMode==='page'?'scroll':'page');
 $('pageMode').onclick=()=>setReadingMode('page');$('scrollMode').onclick=()=>setReadingMode('scroll');function setReadingMode(mode){resetZoom();readingMode=mode;const scroll=mode==='scroll';$('readingIcon').innerHTML=scroll?'<path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5"/>':'<path d="M12 4v16M7 9l5-5 5 5M7 15l5 5 5-5"/>';$('readingToggle').setAttribute('aria-label',scroll?'페이지 모드로 전환':'스크롤 모드로 전환');$('readingToggle').title=scroll?'페이지 모드로 전환':'스크롤 모드로 전환';$('pageMode').setAttribute('aria-pressed',String(!scroll));$('scrollMode').setAttribute('aria-pressed',String(scroll));$('book').setAttribute('role',scroll?'region':'button');$('book').tabIndex=scroll?-1:0;$('readingHint').hidden=true;render();}
 function theme(){const dark=document.documentElement.dataset.theme==='dark';$('themeIcon').innerHTML=dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>':'<path d="M20.7 13.3A9 9 0 0 1 10.7 3.3 9 9 0 1 0 20.7 13.3Z"/>';$('themeBtn').setAttribute('aria-label',dark?'라이트 모드 전환':'다크 모드 전환');$('themeBtn').title=dark?'라이트 모드':'다크 모드'}
-$('themeBtn').type='button';
-$('themeBtn').addEventListener('click',()=>{
- const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
- document.documentElement.dataset.theme=next;
- try{localStorage.setItem('dongsimgyeol-theme',next);localStorage.setItem('royal-guide-theme',next)}catch(e){}
- theme();
-});
+$('themeBtn').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('royal-guide-theme',next)}catch(e){}theme()});
 function status(msg){$('status').textContent=msg}
 const fieldMap={coverSeries:'series',coverLabel:'label',coverTitle:'title',coverSubtitle:'subtitle'};
 function renderEditor(){if(data.readOnly||$('editor').hidden)return;$('homeInput').value=data.home;$('brandInput').value=data.brand;$('editVolume').replaceChildren();data.volumes.forEach((vol,j)=>{const opt=element('option','',(j+1)+'권 · '+vol.title);opt.value=String(j);$('editVolume').append(opt)});$('editVolume').value=String(v);$('volumeTitle').value=current().title;Object.entries(fieldMap).forEach(([id,key])=>{$(id).value=current().cover[key]||''});$('removeVolume').disabled=data.volumes.length<=1;$('volumeUp').disabled=v===0;$('volumeDown').disabled=v===data.volumes.length-1;
