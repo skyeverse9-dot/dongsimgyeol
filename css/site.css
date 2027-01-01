@@ -2073,3 +2073,52 @@ body[data-page="home"] .home-tile-art{background-position:center;}
   font-size:clamp(8px,1cqw,11px)!important;
   line-height:1!important;
 }
+
+
+/* Home navigation illustrations — place the nine images in assets/home-menu/. */
+body[data-page="home"] .home-tile{
+  --tile-shade:rgba(39,32,26,.96);
+  --tile-shade-soft:rgba(39,32,26,.70);
+  --tile-shade-clear:rgba(39,32,26,.06);
+  background:#342e27!important;
+  color:#ead8b8;
+}
+body[data-page="home"] .home-tile-art{
+  opacity:1!important;display:block;inset:0;
+  background-image:var(--tile-image)!important;
+  background-size:cover!important;
+  background-position:center!important;
+  filter:brightness(.55);
+  transition:filter .25s ease,transform .4s ease;
+}
+body[data-page="home"] .home-tile:hover .home-tile-art{filter:brightness(.65);transform:scale(1.025)}
+body[data-page="home"] .home-tile-art .icon{display:none!important}
+body[data-page="home"] .home-tile-art::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--tile-shade) 0%,rgba(39,32,26,.86) 22%,var(--tile-shade-soft) 42%,rgba(39,32,26,.28) 75%,var(--tile-shade-clear) 100%);
+}
+body[data-page="home"] .home-tile-world .home-tile-art::after,
+body[data-page="home"] .guide-tile .home-tile-art::after{
+  background:linear-gradient(0deg,var(--tile-shade) 0%,rgba(39,32,26,.88) 18%,var(--tile-shade-soft) 38%,rgba(39,32,26,.32) 68%,var(--tile-shade-clear) 100%);
+}
+body[data-page="home"] .home-tile-body{color:#ead8b8!important}
+body[data-page="home"] .home-tile-body strong{color:#f0d9ae!important}
+body[data-page="home"] .home-tile-body small{color:#e0d4c2!important}
+body[data-page="home"] .home-tile-kicker{color:#d7b980!important}
+body[data-page="home"] .home-tile-tag{color:#e8d1a7!important;border-color:#bca16f!important}
+body[data-page="home"] .home-tile-arrow{z-index:3;color:#e7c58d!important}
+body[data-page="home"] .home-tile-world{--tile-image:url('../assets/home-menu/world.png')}
+body[data-page="home"] .home-tile-characters{--tile-image:url('../assets/home-menu/characters.png')}
+body[data-page="home"] .home-tile-palace{--tile-image:url('../assets/home-menu/palace.png')}
+body[data-page="home"] .home-tile-persona{--tile-image:url('../assets/home-menu/persona.png')}
+body[data-page="home"] .home-tile-royal{--tile-image:url('../assets/home-menu/npc.png')}
+body[data-page="home"] .home-tile-growth{--tile-image:url('../assets/home-menu/stats.png')}
+body[data-page="home"] .home-tile-endings{--tile-image:url('../assets/home-menu/endings.png')}
+body[data-page="home"] .home-tile-album{--tile-image:url('../assets/home-menu/gallery.png')}
+body[data-page="home"] .home-tile-commands{--tile-image:url('../assets/home-menu/commands.png')}
+/* Keep the illustration visible in both themes; only the outer page colors change. */
+:root[data-theme="light"] body[data-page="home"] .home-tile{background:#d5c9b5!important}
+@media(max-width:700px){
+ body[data-page="home"] .home-tile-world .home-tile-art::after{background:linear-gradient(0deg,var(--tile-shade) 0%,rgba(39,32,26,.85) 24%,rgba(39,32,26,.40) 62%,var(--tile-shade-clear) 100%)}
+ body[data-page="home"] .world-tile:not(.home-tile-world) .home-tile-art::after{background:linear-gradient(90deg,var(--tile-shade) 0%,rgba(39,32,26,.83) 28%,rgba(39,32,26,.40) 68%,var(--tile-shade-clear) 100%)}
+}
