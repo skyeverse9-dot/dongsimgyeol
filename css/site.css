@@ -1788,3 +1788,21 @@ input,textarea,select,button{min-width:0}
   }
   .character-guide-panel .character-stage-nav{margin-top:16px}
 }
+
+/* Spoiler cards: unified section layout, Jan 2027 */
+.character-stage-frame{grid-template-columns:minmax(0,50%) minmax(0,1fr);grid-template-rows:auto;align-items:start;column-gap:clamp(16px,3vw,30px)}
+.character-stage-frame>.character-stage-portrait{grid-column:1;grid-row:1}
+.character-stage-frame>.character-stage-info,.character-stage-frame[data-person=dragon] .character-stage-info{grid-column:2;grid-row:1;align-self:start}
+.character-stage-info .character-stage-description{margin:0;font-size:15px;line-height:1.8}
+.character-stage-section{margin-top:16px}
+.character-stage-section--divider{border-top:1px solid var(--line);padding-top:14px}
+.character-stage-section h4{font:600 15px/1.6 var(--sans);color:var(--heading);margin:0 0 5px}
+.character-stage-section p{font-size:15px;line-height:1.8;margin:0;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .character-stage-frame{grid-template-columns:1fr;grid-template-rows:auto auto;row-gap:15px}
+ .character-stage-frame>.character-stage-portrait{grid-column:1;grid-row:1;width:100%;aspect-ratio:4/5}
+ .character-stage-frame>.character-stage-info,.character-stage-frame[data-person=dragon] .character-stage-info{grid-column:1;grid-row:2;align-self:start}
+ .character-stage-info .character-stage-description,.character-stage-section p{font-size:14px}
+ .character-stage-section{margin-top:13px}
+ .character-stage-section--divider{padding-top:12px}
+}

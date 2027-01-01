@@ -260,12 +260,26 @@ function renderCharacters(parent,keepOpen=false){
   const record=c.records[i],portrait=c.stages[isTae?i:Math.min(i,1)];
   const art=characterArt(portrait?.image,(portrait?.title||record.title)+' 초상','character-stage-portrait');
   const info=el('div','character-stage-info');
-  const caption=isTae?['10~13세','14~18세','19세 이상'][i]:portrait?.title;
+  const caption=isTae?record.age:record.hair;
   if(caption)info.append(el('p','character-stage-caption',caption));
-  const title=el('h3','character-stage-name',record.title);if(record.symbol)title.append(el('span','character-stage-symbol',record.symbol));info.append(title);
-  const lower=[];if(record.text){const summary=el('p','character-stage-description',record.text);if(isTae)info.append(summary);else lower.push(summary)}
-  if(isTae&&(record.events||cfg.editable)){const events=el('div','character-stage-events');events.append(el('h4','','예정된 사건'),el('p','',(record.events||'').split(/\n+/).map(v=>v.trim()).filter(Boolean).join(' · ')||'—'));lower.push(events)}
-  stageFrame.replaceChildren(art,info,...lower);if(changed){stageFrame.getAnimations?.().forEach(x=>x.cancel());motion(stageFrame,[{opacity:0,transform:'translateX('+((i>old?1:-1)*13)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:240,easing:'ease-out'})}
+  const title=el('h3','character-stage-name',record.title);
+  if(record.symbol)title.append(el('span','character-stage-symbol',record.symbol));
+  info.append(title);
+  if(record.text)info.append(el('p','character-stage-description',record.text));
+  const section=(label,value,divider=false)=>{
+    if(!value)return;
+    const block=el('section','character-stage-section'+(divider?' character-stage-section--divider':''));
+    if(label)block.append(el('h4','',label));
+    block.append(el('p','',value));info.append(block);
+  };
+  if(isTae){
+    section('',record.description,true);
+    section('예정된 사건',record.events,true);
+  }else{
+    section('연정의 상태',record.emotion,true);
+    section('태도와 행동',record.behavior);
+  }
+  stageFrame.replaceChildren(art,info);if(changed){stageFrame.getAnimations?.().forEach(x=>x.cancel());motion(stageFrame,[{opacity:0,transform:'translateX('+((i>old?1:-1)*13)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:240,easing:'ease-out'})}
   markers.forEach((dot,n)=>dot.setAttribute('aria-current',String(n===i)));
  }
 
