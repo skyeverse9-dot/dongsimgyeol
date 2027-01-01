@@ -31,7 +31,16 @@ function icon(n,cls=''){return '<svg class="icon '+cls+'" aria-hidden="true"><us
 function safeLink(s){s=String(s||'').trim();if(!s)return '';if(/^(https?:\/\/)/i.test(s))return s;if(!/^[a-z][a-z0-9+.-]*:/i.test(s)&&!s.startsWith('//')&&!s.startsWith('\\'))return s;return ''}
 function linkFor(k){return k==='prologue' ? (safeLink(cfg.links[k])||'comic.html') : ({growth:'stat',royal:'npc'}[k]||k)+'.html#'+k}
 function updateTheme(){const d=document.documentElement.dataset.theme==='dark';$('theme-icon').setAttribute('href',d?'#i-moon':'#i-sun');$('theme-btn').setAttribute('aria-label',d?'라이트 모드 전환':'다크 모드 전환');$('theme-label').textContent=d?'다크 모드':'라이트 모드';$('theme-btn').title=$('theme-btn').getAttribute('aria-label')}
-document.documentElement.dataset.theme='dark';
+// Restore the visitor's choice; default remains dark.
+let savedTheme='dark';
+try { savedTheme=localStorage.getItem('dongsimgyeol-theme')==='light'?'light':'dark'; } catch(e) {}
+document.documentElement.dataset.theme=savedTheme;
+$('theme-btn').addEventListener('click',()=>{
+ const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=next;
+ try { localStorage.setItem('dongsimgyeol-theme',next); } catch(e) {}
+ updateTheme();
+});
 function renderHome(){
  document.title=(cfg.title||'작품 가이드')+' — 가이드북';
  setInlineText($('genre'),cfg.genre);$('genre').hidden=!cfg.genre.trim();

@@ -9,6 +9,8 @@ const canvas=document.createElement('canvas');canvas.id='dynamic-cover-canvas';c
 const ctx=canvas.getContext('2d');
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 const imagePaths={pc:data.assets[data.states.pc.bg.asset],mobile:data.assets[data.states.mobile.bg.asset]};
+const lightPaths={pc:'assets/animated-cover-098.png',mobile:'assets/animated-cover-101.png'};
+const darkPaths={pc:'assets/animated-cover-097.png',mobile:'assets/animated-cover-100.webp'};
 const sheetSpecs=[['꽃잎1.webp',3,4,'petal'],['꽃잎2.webp',4,4,'petal'],['꽃잎3.webp',4,4,'petal'],['꽃1.webp',4,5,'flower'],['꽃2.webp',3,3,'flower']];
 const images={};const sprites=[];
 const load=(key,url)=>new Promise(resolve=>{if(!url)return resolve();const im=new Image();im.onload=()=>{images[key]=im;resolve()};im.onerror=()=>{console.warn('Cover asset not loaded:',url);resolve()};im.src=url});
@@ -58,10 +60,11 @@ function draw(){
  if(mode!==next){mode=next;const m=data.modes[mode];canvas.width=m.w;canvas.height=m.h;stage.style.setProperty('--cover-ratio',m.w+'/'+m.h);drawn=false}
  const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
  ctx.fillStyle=getComputedStyle(stage).backgroundColor;ctx.fillRect(0,0,w,h);
- drawCoverImage(images['bg-'+mode],w,h);
+ const light=document.documentElement.dataset.theme==='light';
+ drawCoverImage(images[(light?'light-':'dark-')+mode]||images['bg-'+mode],w,h);
  drawPetals(w,h,elapsed,data.states[mode].fx);
 }
-Promise.all([load('bg-pc',imagePaths.pc),load('bg-mobile',imagePaths.mobile),...sheetSpecs.map(([key])=>load(key,data.assets[key]))]).then(()=>{
+Promise.all([load('bg-pc',imagePaths.pc),load('bg-mobile',imagePaths.mobile),load('light-pc',lightPaths.pc),load('light-mobile',lightPaths.mobile),load('dark-pc',darkPaths.pc),load('dark-mobile',darkPaths.mobile),...sheetSpecs.map(([key])=>load(key,data.assets[key]))]).then(()=>{
  for(const [key,cols,rows,type] of sheetSpecs)separate(images[key],cols,rows,type);
  ready=true;
 });
