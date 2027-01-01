@@ -2017,3 +2017,46 @@ body:not([data-page="home"]) .detail-heading-dots{text-align:center}
 .detail-heading-dots i{display:block;width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:.7}
 .detail-heading-dots i:nth-child(2){width:5px;height:5px;opacity:1}
 @media(max-width:600px){.detail-heading-eyebrow{font-size:10px;margin-bottom:10px}.page-title:has(+ .detail-heading-subtitle){margin-bottom:8px!important}.detail-heading-subtitle{font-size:13px;margin-bottom:10px}.detail-heading-dots{margin-bottom:17px}}
+
+/* 2027-01-01: home card typography rhythm and safe mobile insets */
+body[data-page="home"] .home-tile-body{
+  width:100%;max-width:100%;min-width:0;
+  padding:clamp(27px,3vw,43px);
+  gap:0;
+}
+body[data-page="home"] .home-tile-tag{margin:0 0 11px}
+body[data-page="home"] .home-tile-kicker{
+  margin:0 0 5px;
+  font-size:11px;line-height:1.45;
+}
+body[data-page="home"] .home-tile-body strong{
+  display:block;margin:0 0 7px;line-height:1.35;
+  overflow-wrap:break-word;
+}
+body[data-page="home"] .home-tile-body small{
+  display:block;line-height:1.5;margin:0;
+  overflow-wrap:break-word;
+}
+body[data-page="home"] .home-tile-art{background-position:center;}
+@media(max-width:700px){
+  body[data-page="home"] .home-tile-body{
+    padding:26px 25px 31px;
+  }
+  body[data-page="home"] .home-tile-world{min-height:245px}
+  body[data-page="home"] .world-tile:not(.home-tile-world){min-height:172px}
+  body[data-page="home"] .guide-tile{height:235px;flex-basis:min(74vw,280px)}
+  body[data-page="home"] .home-tile-tag{margin-bottom:10px}
+  body[data-page="home"] .home-tile-kicker{margin-bottom:4px;font-size:10px;letter-spacing:.075em}
+  body[data-page="home"] .home-tile-body strong{margin-bottom:6px}
+  body[data-page="home"] .home-tile-body small{font-size:11px;line-height:1.5}
+  body[data-page="home"] .home-tile-arrow{right:15px;bottom:16px}
+  body[data-page="home"] .home-tile-art .icon{width:clamp(70px,22vw,115px);height:clamp(70px,22vw,115px)}
+  body[data-page="home"] .guide-tile .home-tile-art{opacity:.105}
+}
+@media(max-width:420px){
+  body[data-page="home"] .home-tile-body{padding:23px 21px 29px}
+  body[data-page="home"] .home-tile-world{min-height:230px}
+  body[data-page="home"] .world-tile:not(.home-tile-world){min-height:170px}
+  body[data-page="home"] .world-tile:not(.home-tile-world) .home-tile-body strong{font-size:clamp(16px,4.4vw,20px)}
+  body[data-page="home"] .guide-tile{height:220px}
+}
