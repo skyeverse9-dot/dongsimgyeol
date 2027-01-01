@@ -1548,3 +1548,199 @@ input,textarea,select,button{min-width:0}
 @media(max-width:700px){
  #home #cover .cover-cta { bottom:32px !important; }
 }
+
+/* Mobile character biography: full-width section labels and readable copy. */
+@media (max-width:600px){
+  .character-facts{display:block}
+  .character-fact{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:5px;
+    padding:17px 0 19px;
+  }
+  .character-fact dt{
+    grid-column:1;
+    text-align:left;
+    font-size:14px;
+    line-height:1.55;
+    margin:0;
+  }
+  .character-fact dd{
+    grid-column:1;
+    min-width:0;
+    font-size:14px;
+    line-height:1.8;
+    margin:0;
+    overflow-wrap:break-word;
+    word-break:keep-all;
+  }
+  .character-trait{
+    display:grid;
+    grid-template-columns:3.25em minmax(0,1fr);
+    column-gap:10px;
+    align-items:start;
+  }
+  .character-trait strong{white-space:nowrap}
+}
+
+/* 2026-12: palace quarters notes, palace-life columns, mobile stat prompts. */
+.palace-guide .palace-note p{margin:0 0 5px;line-height:1.65}
+.palace-guide .palace-note p:last-child{margin-bottom:0}
+#world-sec-life .world-rows{grid-template-columns:fit-content(24%) minmax(0,1fr)}
+#world-sec-life .world-row{grid-template-columns:minmax(0,5em) minmax(0,1fr);column-gap:8px}
+@supports(grid-template-columns:subgrid){#world-sec-life .world-row{grid-template-columns:subgrid}}
+@media(max-width:600px){
+ .growth-stat-header{display:block;margin-bottom:17px}
+ .growth-stat-header .growth-heading{display:block;margin:0 0 5px}
+ .growth-stat-header .growth-question{display:block;margin:0;font-size:14px}
+}
+
+/* Character profiles — isolated overrides, keep other pages unchanged */
+.character-detail .character-tag{color:var(--heading);border-color:var(--gold);background:transparent}
+.character-detail .character-quote{white-space:pre-line;line-height:1.45}
+.character-detail .character-facts{margin-bottom:0}
+.character-detail .character-story-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 44px}
+.character-detail .character-story-card{min-width:0;border:1px solid var(--line);border-radius:0;background:var(--paper);padding:17px 18px}
+.character-detail .character-story-title{display:flex;align-items:center;gap:9px;color:var(--gold);font:600 16px/1.4 var(--serif);margin:0 0 8px}
+.character-detail .character-story-symbol{width:21px;height:21px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--gold)}
+.character-detail .character-story-symbol svg{width:100%;height:100%;display:block}
+.character-detail .character-story-body{color:var(--heading);font-size:14px;line-height:1.7;margin:0;overflow-wrap:break-word}
+.character-detail .character-personality{gap:6px}
+.character-detail .character-trait{grid-template-columns:minmax(4.5em,max-content) minmax(0,1fr);gap:10px}
+@media(max-width:640px){
+ .character-detail .character-story-cards{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:16px;margin-bottom:44px}
+ .character-detail .character-story-card{padding:14px 15px}
+ .character-detail .character-story-title{font-size:15px}
+ .character-detail .character-story-body{font-size:13px;line-height:1.65}
+ .character-detail .character-trait{grid-template-columns:minmax(4.5em,max-content) minmax(0,1fr);gap:7px}
+}
+
+
+/* World setting tables: stable two-column layout across desktop and mobile.
+   Explicit widths avoid the subgrid fallback that stacked labels above values. */
+.world-guide .world-rows,
+#world-sec-life .world-rows{
+  display:block;
+}
+.world-guide .world-row,
+#world-sec-life .world-row{
+  display:grid;
+  grid-template-columns:110px minmax(0,1fr);
+  column-gap:18px;
+  align-items:start;
+}
+.world-guide .world-row dt,
+#world-sec-life .world-row dt{
+  grid-column:1;
+  text-align:left;
+  margin:0;
+}
+.world-guide .world-row dd,
+#world-sec-life .world-row dd{
+  grid-column:2;
+  margin:0;
+  min-width:0;
+}
+@media(max-width:600px){
+  .world-guide .world-row,
+  #world-sec-life .world-row{
+    grid-template-columns:5.5em minmax(0,1fr);
+    column-gap:12px;
+  }
+}
+
+/* World background tables: desktop right-aligned headings; compact mobile labels. */
+@media(min-width:601px){
+ .world-guide .world-row dt,#world-sec-life .world-row dt{text-align:right}
+}
+@media(max-width:600px){
+ .world-guide .world-row,#world-sec-life .world-row{grid-template-columns:5.5em minmax(0,1fr);column-gap:6px}
+ .world-guide .world-row dt,#world-sec-life .world-row dt{text-align:left}
+}
+
+/* Page headings: more breathing room below; slightly smaller on phones. */
+.page-title{margin-bottom:calc(clamp(30px,4.5vw,44px) + 24px)}
+@media(max-width:600px){
+ .page-title{font-size:clamp(25px,6.8vw,30px);margin-bottom:54px}
+ .page-title-text{gap:10px}
+}
+
+/* Home cover only: hide genre labels and scale calligraphy to 85% without shifting its center. */
+#home #cover .hero-head .genre{display:none!important}
+#home #cover .hero-head .title{background-size:85% auto!important}
+
+/* 2026-12-27: cover title closer to copy, compact character metadata. */
+#home #cover .hero-head .title{top:14.5%!important}
+.character-detail .character-tag{font-size:12.5px}
+.character-detail .character-trait{grid-template-columns:4em minmax(0,1fr);column-gap:8px}
+@media(max-width:700px){#home #cover .hero-head .title{top:12.5%!important}}
+@media(max-width:640px){.character-detail .character-trait{grid-template-columns:3.7em minmax(0,1fr);column-gap:6px}}
+
+/* Mobile character profile: tighter sublabel/value columns */
+@media(max-width:640px){
+ .character-detail .character-trait{grid-template-columns:3.35em minmax(0,1fr);column-gap:4px}
+}
+
+/* Desktop character profile: group major labels, minor labels and values more closely. */
+@media (min-width:701px){
+  .character-detail .character-fact{
+    grid-template-columns:clamp(96px,calc(19% - 24px),170px) minmax(0,1fr);
+    column-gap:12px;
+  }
+  .character-detail .character-trait{
+    grid-template-columns:3.6em minmax(0,1fr);
+    column-gap:5px;
+  }
+}
+
+/* Minimal cover: preserve original title and CTA, remove all character layers. */
+#home #cover-stage.minimal-art-cover{aspect-ratio:1920/1810!important;max-height:none!important;isolation:isolate}
+#home #cover-stage.minimal-art-cover .minimal-cover-background{position:absolute;inset:0;z-index:0;display:block;overflow:hidden}
+#home #cover-stage.minimal-art-cover .minimal-cover-background img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#home #cover-stage.minimal-art-cover .minimal-cover-petals{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+#home #cover-stage.minimal-art-cover .minimal-cover-petal{position:absolute;left:var(--x);top:-10%;width:var(--size);height:auto;opacity:.78;transform:rotate(var(--rotation));animation:minimal-petal-fall var(--duration) linear var(--delay) infinite;will-change:transform}
+@keyframes minimal-petal-fall{from{transform:translate3d(0,-5vh,0) rotate(var(--rotation))}to{transform:translate3d(var(--drift),115vh,0) rotate(calc(var(--rotation) + 540deg))}}
+#home #cover-stage.minimal-art-cover #cover-img,#home #cover-stage.minimal-art-cover #empty-cover{display:none!important}
+@media(max-width:700px){#home #cover-stage.minimal-art-cover{aspect-ratio:1080/2010!important}}
+@media(prefers-reduced-motion:reduce){#home #cover-stage.minimal-art-cover .minimal-cover-petal{animation:none;opacity:.4}}
+
+/* 2027-01 cover: responsive 2:1 desktop, 3:4 mobile, soft transition to menus. */
+#home #cover-stage.dynamic-art-cover{aspect-ratio:2/1!important;max-height:none!important;width:100%!important;overflow:hidden!important;}
+#home #cover-stage.dynamic-art-cover #dynamic-cover-canvas{width:100%!important;height:100%!important;display:block!important;}
+#home #cover-stage.dynamic-art-cover::after,
+#home #cover.has-cover #cover-stage.dynamic-art-cover::after{
+ content:""!important;position:absolute!important;inset:0!important;height:100%!important;z-index:2!important;pointer-events:none!important;
+ background:linear-gradient(to bottom,transparent 0%,transparent 73%,color-mix(in srgb,var(--bg) 12%,transparent) 80%,color-mix(in srgb,var(--bg) 55%,transparent) 90%,var(--bg) 100%)!important;
+}
+@media(max-width:700px){#home #cover-stage.dynamic-art-cover{aspect-ratio:3/4!important;}}
+
+/* 2027-01: separate PC title asset; keep mobile title and white glow. */
+@media (min-width:701px){
+ #home #cover .hero-head .title{
+  width:min(76%,760px)!important;
+  height:clamp(110px,19vw,245px)!important;
+  background-image:url(../assets/title-calligraphy-109.png)!important;
+  background-size:100% auto!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(255,255,255,.98)) drop-shadow(0 0 9px rgba(255,255,255,.85)) drop-shadow(0 0 19px rgba(255,255,255,.6))!important;
+ }
+}
+@media (max-width:700px){
+ #home #cover .hero-head .title{background-image:url(../assets/title-calligraphy-108.png)!important;}
+}
+
+/* Title bounding boxes match the red guide rectangles in the screenshots. */
+#home #cover .hero-head .title{
+  position:absolute!important;top:50%!important;left:50%!important;right:auto!important;
+  transform:translate(-50%,-50%)!important;margin:0!important;padding:0!important;
+  background-position:center!important;background-repeat:no-repeat!important;
+  background-size:contain!important;
+  filter:drop-shadow(0 0 3px rgba(255,255,255,.98)) drop-shadow(0 0 9px rgba(255,255,255,.85)) drop-shadow(0 0 19px rgba(255,255,255,.6))!important;
+}
+@media(min-width:701px){
+ #home #cover .hero-head .title{width:44%!important;height:88%!important;aspect-ratio:auto!important;}
+}
+@media(max-width:700px){
+ #home #cover .hero-head .title{width:32%!important;height:55%!important;aspect-ratio:auto!important;}
+}
