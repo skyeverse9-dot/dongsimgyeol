@@ -1729,3 +1729,29 @@ input,textarea,select,button{min-width:0}
 @media (max-width:700px){
  #home #cover .hero-head .title{background-image:url(../assets/title-calligraphy-108.png)!important;}
 }
+
+/* 2027-01-01: center cover calligraphy and slightly enlarge falling petals via cover data. */
+#home #cover .hero-head .title{
+  top:50%!important;left:50%!important;right:auto!important;
+  transform:translate(-50%,-50%)!important;
+  margin:0!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-size:contain!important;
+}
+@media(min-width:701px){
+  #home #cover .hero-head .title{
+    width:min(37%,370px)!important;
+    height:min(74%,370px)!important;
+    aspect-ratio:1/1!important;
+    background-size:contain!important;
+  }
+}
+@media(max-width:700px){
+  #home #cover .hero-head .title{
+    width:clamp(170px,49%,240px)!important;
+    height:auto!important;
+    aspect-ratio:471/1242!important;
+    background-size:contain!important;
+  }
+}
