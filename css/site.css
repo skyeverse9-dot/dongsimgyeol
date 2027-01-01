@@ -2163,3 +2163,32 @@ body[data-page="home"] .home-tile-commands{--tile-image:url('../assets/home-menu
 @media (max-width:700px){
  :root[data-theme="light"] #home #cover .hero-head .title{background-image:url('../assets/title-calligraphy-110.png')!important;filter:none!important}
 }
+
+/* 2027-01-01 requested home theme refinements */
+/* Floating controls are anchored to the browser viewport, not the page frame. */
+.floating-controls{
+  position:fixed!important;
+  right:max(16px, env(safe-area-inset-right))!important;
+  bottom:max(16px, env(safe-area-inset-bottom))!important;
+  left:auto!important;
+  transform:none!important;
+}
+@media(max-width:600px){.floating-controls{right:max(12px, env(safe-area-inset-right))!important;bottom:max(12px, env(safe-area-inset-bottom))!important}}
+/* Remove the little bottom-right chevrons from illustrated menu tiles. */
+body[data-page="home"] .home-tile-arrow{display:none!important}
+/* Light theme: plain brown section titles and brown dividing rules. */
+:root:not([data-theme="dark"]) body[data-page="home"] .home-section-heading .section-title,
+:root:not([data-theme="dark"]) body[data-page="home"] .home-section-heading .section-title *{
+  color:#6B4935!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+:root:not([data-theme="dark"]) body[data-page="home"] .home-section-heading::after{
+  background:#775039!important;
+  box-shadow:none!important;
+}
+/* Light theme: only the faintest edge glow behind the brown calligraphy. */
+:root:not([data-theme="dark"]) #home #cover .hero-head .title{
+  filter:drop-shadow(0 0 2px rgba(255,252,245,.28))!important;
+  text-shadow:none!important;
+}
