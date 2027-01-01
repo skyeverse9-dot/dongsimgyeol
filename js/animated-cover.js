@@ -46,7 +46,11 @@ function drawCoverImage(im,w,h){
  if(!im)return;
  // Equivalent to object-fit:cover: preserve image proportions and center-crop.
  const iw=im.naturalWidth,ih=im.naturalHeight,scale=Math.max(w/iw,h/ih);
- const sw=w/scale,sh=h/scale;ctx.drawImage(im,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,w,h);
+ const sw=w/scale,sh=h/scale;
+ // Mobile: place the 80%-width point of the source image at the cover center.
+ const focusX=mode==='mobile'?0.8:0.5;
+ const sx=Math.max(0,Math.min(iw-sw,iw*focusX-sw/2));
+ ctx.drawImage(im,sx,(ih-sh)/2,sw,sh,0,0,w,h);
 }
 let mode='',elapsed=0,last=0,ready=false,drawn=false;
 function draw(){

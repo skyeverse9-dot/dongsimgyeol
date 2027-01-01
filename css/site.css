@@ -1713,3 +1713,19 @@ input,textarea,select,button{min-width:0}
  background:linear-gradient(to bottom,transparent 0%,transparent 73%,color-mix(in srgb,var(--bg) 12%,transparent) 80%,color-mix(in srgb,var(--bg) 55%,transparent) 90%,var(--bg) 100%)!important;
 }
 @media(max-width:700px){#home #cover-stage.dynamic-art-cover{aspect-ratio:3/4!important;}}
+
+/* 2027-01: separate PC title asset; keep mobile title and white glow. */
+@media (min-width:701px){
+ #home #cover .hero-head .title{
+  width:min(76%,760px)!important;
+  height:clamp(110px,19vw,245px)!important;
+  background-image:url(../assets/title-calligraphy-109.png)!important;
+  background-size:100% auto!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  filter:drop-shadow(0 0 3px rgba(255,255,255,.98)) drop-shadow(0 0 9px rgba(255,255,255,.85)) drop-shadow(0 0 19px rgba(255,255,255,.6))!important;
+ }
+}
+@media (max-width:700px){
+ #home #cover .hero-head .title{background-image:url(../assets/title-calligraphy-108.png)!important;}
+}
