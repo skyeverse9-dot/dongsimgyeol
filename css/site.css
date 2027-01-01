@@ -1744,3 +1744,47 @@ input,textarea,select,button{min-width:0}
 @media(max-width:700px){
  #home #cover .hero-head .title{width:32%!important;height:55%!important;aspect-ratio:auto!important;}
 }
+
+
+/* 2027-01 Character spoiler viewer: balanced desktop split and mobile portrait card. */
+@media (min-width:701px){
+  .character-guide-panel .character-stage-frame{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto 1fr;column-gap:clamp(18px,3vw,32px);row-gap:12px;
+    align-items:start;
+  }
+  .character-guide-panel .character-stage-portrait{
+    grid-column:1;grid-row:1 / span 2;width:100%;aspect-ratio:3/4;
+    overflow:hidden;align-self:start;
+  }
+  .character-guide-panel .character-stage-portrait img{
+    width:100%;height:100%;object-fit:cover;object-position:center top;
+  }
+  .character-guide-panel .character-stage-info{
+    grid-column:2;grid-row:1;align-self:start!important;
+  }
+  .character-guide-panel .character-stage-frame>.character-stage-events,
+  .character-guide-panel .character-stage-frame>.character-stage-description{
+    grid-column:2;grid-row:2;align-self:start;margin:0;
+  }
+}
+@media (max-width:700px){
+  .character-guide-panel .character-stage-frame{
+    display:flex;flex-direction:column;align-items:stretch;gap:14px;
+  }
+  .character-guide-panel .character-stage-portrait{
+    width:min(78%,320px);aspect-ratio:4/5;margin:0 auto;
+    overflow:hidden;flex:none;
+  }
+  .character-guide-panel .character-stage-portrait img{
+    display:block;width:100%;height:100%;object-fit:cover;object-position:center top;
+  }
+  .character-guide-panel .character-stage-info{
+    width:100%;align-self:stretch!important;
+  }
+  .character-guide-panel .character-stage-frame>.character-stage-events,
+  .character-guide-panel .character-stage-frame>.character-stage-description{
+    width:100%;margin:0;align-self:stretch;
+  }
+  .character-guide-panel .character-stage-nav{margin-top:16px}
+}
