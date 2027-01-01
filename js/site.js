@@ -10,8 +10,8 @@ const fonts={gowun:'"Gowun Batang","Noto Serif TC","AppleMyungjo","Noto Serif CJ
 function applyAppearance(){document.documentElement.style.setProperty('--serif',fonts[cfg.font]||fonts.gowun);setCoverRatio();$('cover-stage').style.setProperty('--cover-fit',cfg.coverFit||'cover');$('cover-stage').style.setProperty('--cover-position',(cfg.coverPosition??35)+'% center')}
 
 const groups=[
-{title:'스토리 소개',items:[['world','세계관','landmark','01 / WORLD'],['characters','등장 인물','users','02 / CHARACTERS'],['palace','궁궐 안내와 월별 행사','map','03 / PLACES & EVENTS']]},
-{title:'플레이 가이드',items:[['persona','유저 프로필','user','01 / PERSONAS'],['royal','NPC','contact','02 / NPCs'],['growth','스탯','chart','03 / STATS'],['endings','엔딩 도감','end','04 / ENDINGS'],['album','사진첩','images','05 / GALLERY'],['commands','단축어','command','06 / COMMANDS']]}];
+{title:'스토리 소개',items:[['world','세계관','landmark','01 / WORLD'],['characters','등장 인물','users','02 / CHARACTERS'],['palace','공간과 행사','map','03 / PLACES & EVENTS']]},
+{title:'플레이 가이드',items:[['persona','대화 프로필','user','01 / PERSONAS'],['royal','주변 인물','contact','02 / NPCs'],['growth','스탯','chart','03 / STATS'],['endings','엔딩 도감','end','04 / ENDINGS'],['album','사진첩','images','05 / GALLERY'],['commands','단축어','command','06 / COMMANDS']]}];
 const all=[...groups.flatMap(g=>g.items),['faq','FAQ','help']];
 let idx=0,replaceImages=false,touchStart=null;
 function profileCardIcon(name){
@@ -37,7 +37,7 @@ function renderHome(){
  setInlineText($('genre'),cfg.genre);$('genre').hidden=!cfg.genre.trim();
  setInlineText($('title'),cfg.title||'작품 제목');setInlineText($('subtitle'),cfg.subtitle);$('subtitle').hidden=!cfg.subtitle.trim();
  $('story-link').href=linkFor('prologue');$('menus').replaceChildren();
- const descriptions={world:'기본 세계관과 배경 설정들',characters:'이야기의 중심에 선 인물들',palace:'궁궐과 월별 행사',persona:'제작자 추천 페르소나와 자유 설정 안내',royal:'플레이 도중 만날 수 있는 다른 인물들',growth:'성장과 관계의 변화',endings:'엔딩 공략과 수집 방법 안내',album:'캐릭터별 표정 이미지',commands:'제작자 단축어 안내'};
+ const descriptions={world:'기본 세계관과 배경 설정들',characters:'이야기의 중심에 선 인물들',palace:'궁궐 안내와 월별 행사',persona:'제작자 추천 페르소나',royal:'궁궐 내의 다른 인물들',growth:'성장과 관계의 변화',endings:'엔딩 공략과 수집 방법 안내',album:'캐릭터별 표정 이미지',commands:'제작자 단축어 안내'};
  groups.forEach((group,gi)=>{
   const section=document.createElement('section');section.className='menu-section '+(gi?'guide-section':'world-section');
   const head=document.createElement('div');head.className='home-section-heading';
