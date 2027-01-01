@@ -44,9 +44,6 @@ function renderHome(){
   const title=document.createElement('h2');title.className='section-title';title.textContent=group.title;const emblem=document.createElement('img');emblem.className='home-heading-emblem';emblem.src='gold-round-knot.svg';emblem.alt='';emblem.setAttribute('aria-hidden','true');title.prepend(emblem);
   const sub=document.createElement('p');sub.className='home-section-caption';sub.textContent=gi?'플레이 중 궁금한 게 생겼을 때':'플레이 전 읽으면 좋은 것들';
   head.append(title,sub);section.append(head);
-  if(!gi){
-   const notice=document.createElement('p');notice.className='home-reading-notice';notice.innerHTML='<strong>배경만 읽고 시작하셔도 충분합니다.</strong><span>나머지 이야기는 궁금해질 때 천천히 둘러보세요.</span>';section.append(notice);
-  }
   const grid=document.createElement('div');grid.className=gi?'home-guide-track':'home-world-grid';
   group.items.forEach(([id,label,symbol],i)=>{
    const a=document.createElement('a');a.className='home-tile home-tile-'+id+(gi?' guide-tile':' world-tile');a.href=linkFor(id);
@@ -58,8 +55,16 @@ function renderHome(){
    if(id==='world'){const tag=document.createElement('em');tag.className='home-tile-tag';tag.textContent='먼저 읽기';body.prepend(tag)}
    a.append(art,body);a.insertAdjacentHTML('beforeend',icon('right','home-tile-arrow'));grid.append(a);
   });
-  section.append(grid);
-  if(gi){const hint=document.createElement('p');hint.className='home-scroll-hint';hint.textContent='옆으로 넘겨 더 보기  →';section.append(hint)}
+  if(gi){
+   const viewport=document.createElement('div');viewport.className='home-guide-viewport';
+   viewport.append(grid);
+   const makeArrow=(direction)=>{const b=document.createElement('button');b.type='button';b.className='home-guide-nav home-guide-nav-'+direction;b.setAttribute('aria-label',direction==='prev'?'이전 카드 보기':'다음 카드 보기');b.innerHTML=direction==='prev'?'&#10094;':'&#10095;';b.hidden=true;b.addEventListener('click',()=>{const tile=grid.querySelector('.guide-tile');const step=tile?tile.getBoundingClientRect().width+parseFloat(getComputedStyle(grid).gap||0):grid.clientWidth*.8;grid.scrollBy({left:(direction==='prev'?-1:1)*step,behavior:'smooth'})});viewport.append(b);return b};
+   const prev=makeArrow('prev'),next=makeArrow('next');
+   const update=()=>{const max=grid.scrollWidth-grid.clientWidth;prev.hidden=max<2||grid.scrollLeft<=2;next.hidden=max<2||grid.scrollLeft>=max-2;viewport.classList.toggle('can-prev',!prev.hidden);viewport.classList.toggle('can-next',!next.hidden)};
+   grid.addEventListener('scroll',update,{passive:true});
+   if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(update);ro.observe(grid);Array.from(grid.children).forEach(el=>ro.observe(el))}else window.addEventListener('resize',update);
+   section.append(viewport);requestAnimationFrame(update);
+  }else section.append(grid);
   $('menus').append(section);
  });
  renderCover();applyAppearance();$('footer').hidden=!cfg.editable||editorIsOpen();
