@@ -807,7 +807,17 @@ function currentEditor(){const key=location.hash.slice(1);return key==='faq'?ope
  window.addEventListener('pageshow',()=>{clearTimeout(timer);clearTimeout(navTimer);pending=false;link.classList.remove('pressed')});
 })();
 
-const detailHeadingMeta = {"world": ("01 / WORLD", "기본 세계관과 배경 설정들"), "characters": ("02 / CHARACTERS", "이야기의 중심에 선 인물들"), "palace": ("03 / PLACES & EVENTS", "궁궐 안내와 월별 행사"), "persona": ("01 / PERSONAS", "제작자 추천 페르소나"), "royal": ("02 / NPCs", "궁궐 내의 다른 인물들"), "growth": ("03 / STATS", "성장과 관계의 변화"), "endings": ("04 / ENDINGS", "엔딩 공략과 수집 방법 안내"), "album": ("05 / GALLERY", "캐릭터별 표정 이미지"), "commands": ("06 / COMMANDS", "제작자 단축어 안내")};
+const detailHeadingMeta = {
+  world:['01 / WORLD','기본 세계관과 배경 설정들'],
+  characters:['02 / CHARACTERS','이야기의 중심에 선 인물들'],
+  palace:['03 / PLACES & EVENTS','궁궐 안내와 월별 행사'],
+  persona:['01 / PERSONAS','제작자 추천 페르소나'],
+  royal:['02 / NPCs','궁궐 내의 다른 인물들'],
+  growth:['03 / STATS','성장과 관계의 변화'],
+  endings:['04 / ENDINGS','엔딩 공략과 수집 방법 안내'],
+  album:['05 / GALLERY','캐릭터별 표정 이미지'],
+  commands:['06 / COMMANDS','제작자 단축어 안내']
+};
 function updateDetailHeading(key){
  const title=$('page-title-text'); if(!title)return;
  const heading=title.closest('.page-title'); if(!heading)return;
