@@ -41,7 +41,7 @@ function renderHome(){
  groups.forEach((group,gi)=>{
   const section=document.createElement('section');section.className='menu-section '+(gi?'guide-section':'world-section');
   const head=document.createElement('div');head.className='home-section-heading';
-  const title=document.createElement('h2');title.className='section-title';title.textContent='❖ '+group.title;
+  const title=document.createElement('h2');title.className='section-title';title.textContent=group.title;const emblem=document.createElement('img');emblem.className='home-heading-emblem';emblem.src='gold-round-knot.svg';emblem.alt='';emblem.setAttribute('aria-hidden','true');title.prepend(emblem);
   const sub=document.createElement('p');sub.className='home-section-caption';sub.textContent=gi?'플레이 중 궁금한 게 생겼을 때':'플레이 전 읽으면 좋은 것들';
   head.append(title,sub);section.append(head);
   if(!gi){

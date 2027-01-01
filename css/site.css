@@ -1896,3 +1896,11 @@ body[data-page="home"] .home-tile-body{z-index:2}
  body[data-page="home"] .home-tile::after,
  body[data-page="home"] .menu-link::after{border-width:23px;border-image-width:23px}
 }
+
+/* V3: metallic interlocking single-square motif; rounded heading knot */
+body[data-page="home"] .home-section-heading{border-bottom:0;position:relative;align-items:center;padding-bottom:12px;gap:clamp(12px,2vw,24px)}
+body[data-page="home"] .home-section-heading::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,#7c5129,#f3d38d 24%,#aa733b 70%,#6b4629);box-shadow:0 1px 2px #0007}
+body[data-page="home"] .home-section-heading .section-title{display:inline-flex;align-items:center;gap:clamp(9px,1vw,15px);color:#e7c78d;text-shadow:0 1px 0 #5d391f,0 -1px 0 #fff0bc55,0 2px 6px #0008;letter-spacing:.015em}
+body[data-page="home"] .home-heading-emblem{width:clamp(27px,2.6vw,41px);height:clamp(27px,2.6vw,41px);object-fit:contain;flex:none;filter:drop-shadow(0 1px 2px #0008)}
+body[data-page="home"] .home-tile::after,body[data-page="home"] .menu-link::after{border-image-source:url("../metal-knot-frame.svg");border-image-slice:34;filter:drop-shadow(0 1px 2px #0009)}
+@media(max-width:700px){body[data-page="home"] .home-heading-emblem{width:25px;height:25px}}
