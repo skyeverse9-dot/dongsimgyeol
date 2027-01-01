@@ -1856,3 +1856,43 @@ body[data-page="home"] .home-scroll-hint{text-align:right;font-size:12px;color:v
  body[data-page="home"] .guide-tile .home-tile-body strong{font-size:21px}
  body[data-page="home"] .home-section-caption{max-width:45%}
 }
+
+/* Metallic square-knot navigation frames — home redesign v2 */
+/* The former page-sized double border is deliberately removed on the home screen. */
+body[data-page="home"] .shell > .frame{display:none!important}
+/* Keep the metalwork in an overlay so image, labels and click targets remain intact. */
+body[data-page="home"] .home-tile,
+body[data-page="home"] .menu-link{
+  border:0!important;
+  border-radius:0!important;
+  isolation:isolate;
+  overflow:visible;
+  box-shadow:inset 0 0 0 1px rgba(181,128,60,.18);
+}
+body[data-page="home"] .home-tile::after,
+body[data-page="home"] .menu-link::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
+  border-style:solid;
+  border-width:30px;
+  border-image-source:url("../metal-knot-frame.svg");
+  border-image-slice:32 fill;
+  border-image-width:30px;
+  border-image-repeat:stretch;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.55));
+  transition:filter .22s ease;
+}
+body[data-page="home"] .home-tile:hover::after,
+body[data-page="home"] .menu-link:hover::after,
+body[data-page="home"] .home-tile:focus-visible::after,
+body[data-page="home"] .menu-link:focus-visible::after{
+  filter:brightness(1.22) drop-shadow(0 0 5px rgba(238,187,91,.48));
+}
+body[data-page="home"] .home-tile-body{z-index:2}
+@media(max-width:700px){
+ body[data-page="home"] .home-tile::after,
+ body[data-page="home"] .menu-link::after{border-width:23px;border-image-width:23px}
+}
