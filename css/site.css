@@ -2060,3 +2060,16 @@ body[data-page="home"] .home-tile-art{background-position:center;}
   body[data-page="home"] .world-tile:not(.home-tile-world) .home-tile-body strong{font-size:clamp(16px,4.4vw,20px)}
   body[data-page="home"] .guide-tile{height:220px}
 }
+
+/* 2027-01-01 cover finishing touches: restrained title glow, small diamonds, ivory motto. */
+#home #cover .hero-head .title{
+  filter:drop-shadow(0 0 2px rgba(255,248,227,.40)) drop-shadow(0 0 7px rgba(255,248,227,.16))!important;
+}
+#home #cover .hero-head .subtitle{
+  color:#f1e8d8!important;
+  text-shadow:0 1px 3px rgba(13,20,31,.55)!important;
+}
+#home #cover .cover-cta .cta-diamond{
+  font-size:clamp(8px,1cqw,11px)!important;
+  line-height:1!important;
+}
