@@ -41,7 +41,7 @@ function renderHome(){
  groups.forEach((group,gi)=>{
   const section=document.createElement('section');section.className='menu-section '+(gi?'guide-section':'world-section');
   const head=document.createElement('div');head.className='home-section-heading';
-  const title=document.createElement('h2');title.className='section-title';title.textContent=group.title;const emblem=document.createElement('img');emblem.className='home-heading-emblem';emblem.src='gold-round-knot.svg';emblem.alt='';emblem.setAttribute('aria-hidden','true');title.prepend(emblem);
+  const title=document.createElement('h2');title.className='section-title';title.textContent=group.title;
   const sub=document.createElement('p');sub.className='home-section-caption';sub.textContent=gi?'플레이 중 궁금한 게 생겼을 때':'플레이 전 읽으면 좋은 것들';
   head.append(title,sub);section.append(head);
   const grid=document.createElement('div');grid.className=gi?'home-guide-track':'home-world-grid';
@@ -53,7 +53,7 @@ function renderHome(){
    const desc=document.createElement('small');desc.textContent=descriptions[id]||'';
    body.append(name,desc);
    if(id==='world'){const tag=document.createElement('em');tag.className='home-tile-tag';tag.textContent='먼저 읽기';body.prepend(tag)}
-   a.append(art,body);a.insertAdjacentHTML('beforeend',icon('right','home-tile-arrow'));grid.append(a);
+   a.append(art,body);a.insertAdjacentHTML('beforeend',icon('right','home-tile-arrow'));for(const corner of ['tl','tr','br','bl']){const ornament=document.createElement('span');ornament.className='home-card-corner home-card-corner-'+corner;ornament.setAttribute('aria-hidden','true');a.append(ornament)}grid.append(a);
   });
   if(gi){
    const viewport=document.createElement('div');viewport.className='home-guide-viewport';

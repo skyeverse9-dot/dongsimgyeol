@@ -1930,3 +1930,49 @@ body[data-page="home"] .home-guide-nav[hidden]{display:none!important}
  body[data-page="home"] .home-guide-viewport::before,body[data-page="home"] .home-guide-viewport::after{width:58px}
  body[data-page="home"] .home-guide-nav{width:32px;height:52px;font-size:20px}
 }
+
+/* 2027 home finishing pass: clean headings and CSS-only card corners */
+body[data-page="home"] .home-heading-emblem{display:none!important}
+body[data-page="home"] .home-section-heading{
+ display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+ position:relative;padding:0 0 12px!important;margin-bottom:22px;border:0!important;
+}
+body[data-page="home"] .home-section-heading::before{content:none!important;display:none!important}
+body[data-page="home"] .home-section-heading::after{
+ content:""!important;display:block!important;position:absolute;left:0;right:0;bottom:0;
+ height:1px;background:linear-gradient(90deg,rgba(227,188,115,.85) 0%,rgba(179,139,79,.55) 45%,transparent 100%);box-shadow:none;
+}
+body[data-page="home"] .home-section-caption{
+ position:static!important;order:0;align-self:auto;margin:0 0 3px auto!important;
+ max-width:none;text-align:right;white-space:normal;line-height:1.45;
+}
+/* Existing detail-page style: double hairline border and square-knot corner, no image assets. */
+body[data-page="home"] .home-tile,body[data-page="home"] .menu-link{
+ position:relative;isolation:isolate;overflow:hidden!important;border:1px solid rgba(184,153,92,.74)!important;
+ border-radius:0!important;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px rgba(184,153,92,.55)!important;
+}
+body[data-page="home"] .home-tile::after,body[data-page="home"] .menu-link::after{
+ content:none!important;display:none!important;border:0!important;border-image:none!important;filter:none!important;
+}
+body[data-page="home"] .home-card-corner{
+ position:absolute;z-index:6;pointer-events:none;width:21px;height:21px;
+ border:1px solid rgba(214,181,113,.88);box-sizing:border-box;
+}
+body[data-page="home"] .home-card-corner::before{
+ content:"";position:absolute;inset:5px;border:1px solid rgba(214,181,113,.78);
+}
+body[data-page="home"] .home-card-corner-tl{top:0;left:0}
+body[data-page="home"] .home-card-corner-tr{top:0;right:0}
+body[data-page="home"] .home-card-corner-br{bottom:0;right:0}
+body[data-page="home"] .home-card-corner-bl{bottom:0;left:0}
+body[data-page="home"] .home-tile:hover,body[data-page="home"] .home-tile:focus-visible{
+ border-color:rgba(231,193,119,.95)!important;
+ box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px rgba(231,193,119,.78),0 9px 25px #0002!important;
+}
+@media(max-width:700px){
+ body[data-page="home"] .home-section-heading{align-items:flex-end;gap:8px;margin-bottom:16px}
+ body[data-page="home"] .home-section-heading::after{display:block!important}
+ body[data-page="home"] .home-section-caption{font-size:10px;max-width:50%;margin-bottom:2px!important}
+ body[data-page="home"] .home-card-corner{width:16px;height:16px}
+ body[data-page="home"] .home-card-corner::before{inset:4px}
+}
