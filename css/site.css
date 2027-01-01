@@ -1739,7 +1739,7 @@ input,textarea,select,button{min-width:0}
   filter:drop-shadow(0 0 3px rgba(255,255,255,.98)) drop-shadow(0 0 9px rgba(255,255,255,.85)) drop-shadow(0 0 19px rgba(255,255,255,.6))!important;
 }
 @media(min-width:701px){
- #home #cover .hero-head .title{width:50%!important;height:38%!important;aspect-ratio:auto!important;}
+ #home #cover .hero-head .title{width:44%!important;height:88%!important;aspect-ratio:auto!important;}
 }
 @media(max-width:700px){
  #home #cover .hero-head .title{width:32%!important;height:55%!important;aspect-ratio:auto!important;}
