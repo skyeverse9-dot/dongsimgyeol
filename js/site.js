@@ -670,9 +670,9 @@ function renderEndings(parent){
  const collection=el('section','ending-collection');
  const collectionToggle=el('button','ending-collection-toggle');collectionToggle.type='button';collectionToggle.setAttribute('aria-controls','ending-collection-body');
  const collectionIcon=el('span','ending-collection-icon');collectionIcon.innerHTML=icon('book');
- const collectionCopy=el('span','ending-collection-heading');collectionCopy.append(el('strong','','엔딩 수집 안내'),el('small','','분기 채팅방을 활용한 4단계 수집 방법'));
- const collectionArrow=el('span','ending-collection-chevron');collectionArrow.innerHTML=icon('down');
- collectionToggle.append(collectionIcon,collectionCopy,collectionArrow);
+ const collectionTitle=el('span','ending-collection-title');collectionTitle.append(collectionIcon,el('strong','','엔딩 수집 안내'));
+ const collectionCopy=el('span','ending-collection-heading');collectionCopy.append(collectionTitle,el('small','','분기 채팅방을 활용한 4단계 수집 방법'));
+ collectionToggle.append(collectionCopy);
  const collectionBody=el('div','ending-collection-body');collectionBody.id='ending-collection-body';
  const steps=[
   {title:'엔딩 도달',description:'플레이 중 엔딩에 도달합니다.',images:['ending-guide-01.webp']},
