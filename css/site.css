@@ -2274,3 +2274,16 @@ body[data-page="home"] .home-tile-arrow{display:none!important}
 .ending-collection-description{font:400 14px/1.8 var(--sans);color:var(--text);margin:0 0 14px;word-break:keep-all}.ending-collection-note{font:400 12px/1.8 var(--sans);color:var(--muted);padding:10px 12px;background:var(--bg);border-left:2px solid var(--gold);margin:0 0 16px;word-break:keep-all}.ending-collection-info{color:var(--gold);font-weight:700}
 .ending-collection-images{display:flex;flex-direction:column;align-items:center;gap:12px}.ending-collection-image{display:block;width:100%;height:auto;object-fit:contain;border-radius:5px;border:1px solid var(--line)}
 @media(max-width:600px){.ending-collection{margin-top:16px}.ending-collection-toggle{padding:12px 14px;gap:11px;min-height:67px}.ending-collection-heading strong{font-size:15px}.ending-collection-heading small{font-size:11px}.ending-collection-body{padding:6px 13px 15px}.ending-collection-step{padding:19px 0 22px}.ending-collection-step-heading{gap:9px}.ending-collection-step-heading h3{font-size:15px}.ending-collection-description{font-size:13px}.ending-collection-images{gap:10px}}
+
+/* Unified ending disclosure controls and borderless screenshots */
+.ending-collection{margin-top:14px}
+.ending-collection-toggle{min-height:49px;padding:11px 14px;gap:8px;justify-content:center;text-align:center;border:1.5px solid var(--line);border-radius:0;background:var(--paper)}
+.ending-collection-icon .icon{width:18px;height:18px}
+.ending-collection-heading{flex:0 1 auto;align-items:center;gap:3px}
+.ending-collection-heading strong{font-size:15px;font-weight:600}
+.ending-collection-heading small{font-size:12px}
+.ending-collection-chevron .icon{width:16px;height:16px}
+.ending-collection-body{border:0;border-radius:0;background:transparent;padding:12px 0 24px}
+.ending-collection-images{gap:14px}
+.ending-collection-image{display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;background:transparent;object-fit:contain}
+@media(max-width:600px){.ending-collection{margin-top:14px}.ending-collection-toggle{min-height:44px;padding:10px 12px}.ending-collection-heading strong{font-size:14px}.ending-collection-heading small{font-size:11px}.ending-collection-body{padding:10px 0 18px}}
