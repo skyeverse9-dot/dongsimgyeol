@@ -541,6 +541,7 @@ $('growth-export-public').onclick=()=>{exportHtml(true);$('growth-edit-status').
 
 
 /* Ending reference gallery. Images are opt-in; conditions stay visible. */
+let endingCollectionGuideOpen=false;
 const endingsData=cfg.endings;delete endingsData.backImage;const endingRevealed=new Set(),endingGrades={N:'#8d8171',R:'#577e98',SR:'#8d719f',SSR:'#a18a5d'};
 let endingIndex=0,endingSuppressUntil=0;
 function renderEndings(parent){
@@ -666,6 +667,23 @@ function renderEndings(parent){
  if(extra){const note=el('div','ending-extra-condition');note.append(el('span','ending-extra-plus','+'),el('p','',extra));body.append(note)}
  if(!items.length&&!extra)body.append(el('p','ending-condition-empty','별도 조건 없음'));
  disclosure.append(toggle,body);setConditions(Boolean(keepConditions));details.append(disclosure);guide.append(details);
+ const collection=el('section','ending-collection');
+ const collectionToggle=el('button','ending-collection-toggle');collectionToggle.type='button';collectionToggle.setAttribute('aria-controls','ending-collection-body');
+ const collectionIcon=el('span','ending-collection-icon');collectionIcon.innerHTML=icon('book');
+ const collectionCopy=el('span','ending-collection-heading');collectionCopy.append(el('strong','','엔딩 수집 안내'),el('small','','분기 채팅방을 활용한 4단계 수집 방법'));
+ const collectionArrow=el('span','ending-collection-chevron');collectionArrow.innerHTML=icon('down');
+ collectionToggle.append(collectionIcon,collectionCopy,collectionArrow);
+ const collectionBody=el('div','ending-collection-body');collectionBody.id='ending-collection-body';
+ const steps=[
+  {title:'엔딩 도달',description:'플레이 중 엔딩에 도달합니다.',images:['ending-guide-01.webp']},
+  {title:'분기 채팅방 생성',description:'엔딩 도달 직전 보냈던 RP 응답에서 메뉴를 열고 새로운 분기 채팅방을 생성합니다.',images:['ending-guide-02-1.webp','ending-guide-02-2.webp']},
+  {title:'RP 재생성',description:'분기 채팅방에서 같은 응답으로 RP를 재생성합니다.',note:'높은 확률로 같은 엔딩이 나오지만, RP 내용에 따라 엔딩이 뜨지 않거나 다른 엔딩이 나올 수 있습니다. 이 경우 답변을 재생성하거나 새로운 분기 채팅방을 열어주세요.',images:['ending-guide-03.webp']},
+  {title:'엔딩 수집 및 플레이 계속하기',description:'분기 채팅방에서 ‘엔딩보기’를 선택해 엔딩을 수집하고, 메인 채팅방에서는 플레이를 이어가면 됩니다.',images:['ending-guide-04-1.webp','ending-guide-04-2.webp']}
+ ];
+ steps.forEach((step,i)=>{const article=el('article','ending-collection-step');const header=el('div','ending-collection-step-heading');header.append(el('span','ending-collection-number','STEP '+String(i+1).padStart(2,'0')),el('h3','',step.title));article.append(header,el('p','ending-collection-description',step.description));if(step.note){const note=el('p','ending-collection-note');note.append(el('span','ending-collection-info','ⓘ '),document.createTextNode(step.note));article.append(note)}const images=el('div','ending-collection-images');step.images.forEach((file,j)=>{const img=el('img','ending-collection-image');img.src='assets/'+file;img.alt='엔딩 수집 방법 '+(i+1)+'단계 화면'+(step.images.length>1?' '+(j+1):'');img.loading='lazy';img.decoding='async';images.append(img)});article.append(images);collectionBody.append(article)});
+ function setCollection(open,animate=false){endingCollectionGuideOpen=open;collectionToggle.setAttribute('aria-expanded',String(open));collectionArrow.innerHTML=icon(open?'up':'down');collectionBody.inert=!open;collectionBody.setAttribute('aria-hidden',String(!open));if(!animate){collectionBody.hidden=!open;return}const start=collectionBody.hidden?0:collectionBody.getBoundingClientRect().height;collectionBody.hidden=false;heightReveal(collectionBody,open,()=>{collectionBody.hidden=!open},start)}
+ collectionToggle.onclick=()=>setCollection(!endingCollectionGuideOpen,true);
+ collection.append(collectionToggle,collectionBody);setCollection(endingCollectionGuideOpen);guide.append(collection);
 }
 function openEndingsEditor(){
  const panel=$('endings-editor-dialog'),host=$('endings-edit-fields');host.replaceChildren();const data=endingsData.cards[endingIndex],refresh=()=>renderEndings($('page-content'));

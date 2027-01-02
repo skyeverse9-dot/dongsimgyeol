@@ -2260,3 +2260,17 @@ body[data-page="home"] .home-tile-arrow{display:none!important}
     line-height:1.35!important;
   }
 }
+
+/* Ending collection tutorial — one disclosure for four illustrated steps */
+.ending-collection{width:100%;max-width:540px;margin:20px auto 0;color:var(--heading)}
+.ending-collection-toggle{width:100%;display:flex;align-items:center;gap:15px;min-height:72px;padding:14px 19px;text-align:left;background:var(--paper);color:var(--heading);border:1px solid var(--line);border-radius:9px;cursor:pointer;font-family:var(--sans);transition:border-color .2s,background .2s}
+.ending-collection-toggle:hover,.ending-collection-toggle[aria-expanded=true]{border-color:var(--gold);background:var(--hover)}
+.ending-collection-icon{color:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}.ending-collection-icon .icon{width:25px;height:25px}
+.ending-collection-heading{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.ending-collection-heading strong{font-size:16px;font-weight:650;letter-spacing:.015em}.ending-collection-heading small{font-size:12px;line-height:1.5;color:var(--muted)}
+.ending-collection-chevron{color:var(--gold);display:flex;flex:none}.ending-collection-chevron .icon{width:19px;height:19px}
+.ending-collection-body{border:1px solid var(--line);border-top:0;background:var(--paper);padding:12px 22px 24px;border-radius:0 0 9px 9px;overflow:hidden}
+.ending-collection-body[hidden]{display:none!important}.ending-collection-step{padding:23px 0 26px}.ending-collection-step+.ending-collection-step{border-top:1px solid var(--line)}
+.ending-collection-step-heading{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.ending-collection-number{font:600 11px/1.5 var(--sans);letter-spacing:.13em;color:var(--gold);white-space:nowrap}.ending-collection-step-heading h3{font:600 17px/1.5 var(--sans);color:var(--heading);margin:0}
+.ending-collection-description{font:400 14px/1.8 var(--sans);color:var(--text);margin:0 0 14px;word-break:keep-all}.ending-collection-note{font:400 12px/1.8 var(--sans);color:var(--muted);padding:10px 12px;background:var(--bg);border-left:2px solid var(--gold);margin:0 0 16px;word-break:keep-all}.ending-collection-info{color:var(--gold);font-weight:700}
+.ending-collection-images{display:flex;flex-direction:column;align-items:center;gap:12px}.ending-collection-image{display:block;width:100%;height:auto;object-fit:contain;border-radius:5px;border:1px solid var(--line)}
+@media(max-width:600px){.ending-collection{margin-top:16px}.ending-collection-toggle{padding:12px 14px;gap:11px;min-height:67px}.ending-collection-heading strong{font-size:15px}.ending-collection-heading small{font-size:11px}.ending-collection-body{padding:6px 13px 15px}.ending-collection-step{padding:19px 0 22px}.ending-collection-step-heading{gap:9px}.ending-collection-step-heading h3{font-size:15px}.ending-collection-description{font-size:13px}.ending-collection-images{gap:10px}}
